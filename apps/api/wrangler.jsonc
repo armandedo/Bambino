@@ -8,8 +8,9 @@
   // pg, node:crypto and AsyncLocalStorage need the Node.js compatibility layer.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // Background jobs: once a minute, a single run for the whole deployment (replaces the Node server's timer).
-  "triggers": { "crons": ["* * * * *"] },
+  // Background jobs: every 10 minutes, a single run for the whole deployment. Not every minute: that keeps the
+  // database awake around the clock and used up the free database plan.
+  "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
     "NODE_ENV": "development",
     "LOG_LEVEL": "info",
@@ -34,7 +35,7 @@
     // A preview deployment: mock payments and the console email provider are allowed (NODE_ENV is not production).
     "preview": {
       "name": "bambino-api-preview",
-      "triggers": { "crons": ["* * * * *"] },
+      "triggers": { "crons": ["*/10 * * * *"] },
       "vars": {
         "NODE_ENV": "development",
         "SUBSCRIPTIONS_ENABLED": "false",
@@ -58,7 +59,7 @@
     // Production refuses to start until a real email provider and payment provider exist (docs/09-operations.md).
     "production": {
       "name": "bambino-api-production",
-      "triggers": { "crons": ["* * * * *"] },
+      "triggers": { "crons": ["*/10 * * * *"] },
       "vars": {
         "NODE_ENV": "production",
         "LOG_LEVEL": "info",
