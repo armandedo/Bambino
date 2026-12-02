@@ -68,11 +68,10 @@ test('a visitor fills, changes and keeps a bag without signing in @mobile', asyn
   if (!first) throw new Error('No purchasable test stock');
 
   const { variant, bag } = await addFromProductPage(page, first);
-  // The panel offers checkout through sign-in, and nothing asks for an account before that.
-  await expect(bag.getByRole('link', { name: 'Sign in to check out' })).toHaveAttribute(
-    'href',
-    '/login?next=%2Fcheckout',
-  );
+  // The panel orders on WhatsApp, with the item written into the message; nothing asks for an account.
+  const order = bag.getByRole('link', { name: 'Order on WhatsApp' });
+  await expect(order).toHaveAttribute('href', /^https:\/\/wa\.me\/250722165783\?text=/);
+  expect(decodeURIComponent((await order.getAttribute('href')) ?? '')).toContain(first.name);
   await page.keyboard.press('Escape');
   await expect(bag).toBeHidden();
   await expect(page.getByRole('link', { name: 'Bag, 1 item', exact: true })).toBeVisible();
@@ -120,9 +119,9 @@ test('a visitor fills, changes and keeps a bag without signing in @mobile', asyn
   await expect(main.getByText('Subtotal (2 items)', { exact: true })).toBeVisible();
   await main.getByRole('button', { name: `Remove ${optionsName}`, exact: true }).click();
   await expect(main.getByText('Subtotal (1 item)', { exact: true })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'Sign in to check out' })).toHaveAttribute(
+  await expect(main.getByRole('link', { name: 'Order on WhatsApp' })).toHaveAttribute(
     'href',
-    '/login?next=%2Fcheckout',
+    /^https:\/\/wa\.me\/250722165783\?text=/,
   );
   await expectNoHorizontalScroll(page);
 
@@ -211,8 +210,8 @@ test('a failed sign-in keeps the bag; signing in merges it once and returns to c
   const stored = await storedBag(page);
   expect(stored?.items).toEqual([{ variantId: variant.id, quantity: 1 }]);
 
-  await page.goto('/cart', { waitUntil: 'domcontentloaded' });
-  await page.getByRole('main').getByRole('link', { name: 'Sign in to check out' }).click();
+  // Orders go through WhatsApp now, but signing in on the way to checkout still hands the bag to the account.
+  await page.goto('/login?next=%2Fcheckout', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL(/\/login\?next=%2Fcheckout$/);
   await page.waitForLoadState('networkidle');
 

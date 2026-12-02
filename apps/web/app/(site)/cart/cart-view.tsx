@@ -4,7 +4,8 @@ import type { CartLine } from '@bambino/api-client';
 import { Alert, Button, EmptyState, MoneyText, Skeleton, buttonClasses } from '@bambino/ui';
 import { useMutation } from '@tanstack/react-query';
 import NextLink from 'next/link';
-import { BagNotices, GUEST_CHECKOUT_HREF, useBag } from '@/components/bag';
+import { BagNotices, useBag } from '@/components/bag';
+import { WHATSAPP_ORDER_NOTE, WhatsAppOrderButton } from '@/components/whatsapp-order-button';
 import { ProductPhoto } from '@/components/storefront/product-photo';
 import { MAX_BAG_QUANTITY } from '@/lib/guest-bag';
 import { errorMessage } from '@/lib/messages';
@@ -147,17 +148,8 @@ function CartContents() {
             </span>
             <MoneyText value={data.subtotal} className="font-semibold" />
           </div>
-          <p className="text-sm text-foreground-muted">
-            {cart.isGuest
-              ? 'Sign in or create an account to check out. Your bag comes with you, and you choose delivery and review your total there.'
-              : 'Choose delivery and review your total at checkout.'}
-          </p>
-          <NextLink
-            href={cart.isGuest ? GUEST_CHECKOUT_HREF : '/checkout'}
-            className={buttonClasses({ fullWidth: true, size: 'lg', className: 'cta' })}
-          >
-            {cart.isGuest ? 'Sign in to check out' : 'Go to checkout'}
-          </NextLink>
+          <p className="text-sm text-foreground-muted">{WHATSAPP_ORDER_NOTE}</p>
+          <WhatsAppOrderButton bag={data} />
           <NextLink
             href="/shop"
             className="self-center rounded-md py-1 text-sm font-medium underline underline-offset-4"

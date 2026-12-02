@@ -20,8 +20,6 @@ import { errorMessage } from '@/lib/messages';
 import { useSession } from '@/lib/session';
 
 const GUEST_BAG_KEY = 'guest-bag';
-/** Where a visitor goes to check out: sign in first, then straight to checkout with their bag. */
-export const GUEST_CHECKOUT_HREF = '/login?next=%2Fcheckout';
 
 // --- things the shopper must be told about their bag ----------------------------------------------------
 

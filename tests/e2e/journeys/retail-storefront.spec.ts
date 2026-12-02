@@ -227,7 +227,12 @@ test('retail size selection, bag drawer, cart updates and delivery quoting keep 
   await page.getByRole('button', { name: 'Decrease quantity' }).click();
   await expect(page.getByText('Subtotal (1 item)', { exact: true })).toBeVisible();
   await expectNoHorizontalScroll(page);
-  await page.getByRole('link', { name: 'Go to checkout', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Order on WhatsApp' })).toHaveAttribute(
+    'href',
+    /^https:\/\/wa\.me\/250722165783\?text=/,
+  );
+  // The bag orders on WhatsApp; the checkout page is still there for signed-in customers who open it.
+  await page.goto('/checkout', { waitUntil: 'domcontentloaded' });
   await expect(page).toHaveURL(/\/checkout$/, { timeout: 60_000 });
   await expect(page.getByRole('heading', { name: 'Checkout', exact: true })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('button', { name: 'Place order and pay' })).toBeDisabled();

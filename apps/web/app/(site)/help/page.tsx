@@ -33,15 +33,8 @@ export default function HelpPage() {
           heading: 'Do I need an account to buy?',
           body: (
             <p>
-              You can browse, save favourites and fill your bag without one. To check out,{' '}
-              <NextLink href="/login" className={INFO_LINK}>
-                sign in
-              </NextLink>{' '}
-              or{' '}
-              <NextLink href="/register" className={INFO_LINK}>
-                create an account
-              </NextLink>
-              .
+              No. Fill your bag and press Order on WhatsApp: your order opens in a WhatsApp chat with us, with
+              your items already written in. Send it and we take it from there.
             </p>
           ),
         },
@@ -50,8 +43,8 @@ export default function HelpPage() {
           body: (
             <>
               <p>
-                Delivery options depend on your address. Add your delivery details at checkout to see the
-                available service, fee and estimated timing before you place your order.
+                Tell us your delivery address in the WhatsApp chat. We confirm the delivery fee and when your
+                order will arrive before you pay.
               </p>
               <p>
                 <NextLink href="/delivery-returns" className={INFO_LINK}>
@@ -65,22 +58,14 @@ export default function HelpPage() {
           heading: 'How do I pay?',
           body: (
             <p>
-              Your available payment options are shown at checkout. Review your order and delivery total
-              before confirming.{MOCK_PAYMENTS ? ' This preview uses test wallets only.' : ''}
+              By Mobile Money. Once we have confirmed your items and the delivery fee in the WhatsApp chat, we
+              send you the total and how to pay.{MOCK_PAYMENTS ? ' This preview is a test shop.' : ''}
             </p>
           ),
         },
         {
           heading: 'Where is my order?',
-          body: (
-            <p>
-              Sign in and open{' '}
-              <NextLink href="/dashboard/orders" className={INFO_LINK}>
-                Your orders
-              </NextLink>{' '}
-              to see each order and follow its delivery status.
-            </p>
-          ),
+          body: <p>Ask us in the same WhatsApp chat you ordered in, and we will tell you where it is.</p>,
         },
         {
           heading: 'Where are my favourites kept?',

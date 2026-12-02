@@ -5,7 +5,8 @@ import { X } from 'lucide-react';
 import NextLink from 'next/link';
 import { useEffect, useId, useRef, useState } from 'react';
 import { AddToCart } from '@/components/add-to-cart';
-import { BagNotices, GUEST_CHECKOUT_HREF, useBag } from '@/components/bag';
+import { BagNotices, useBag } from '@/components/bag';
+import { WHATSAPP_ORDER_NOTE, WhatsAppOrderButton } from '@/components/whatsapp-order-button';
 import { ProductPhoto } from './product-photo';
 import { type Panel, useStorefront } from './storefront-context';
 
@@ -82,18 +83,8 @@ function CartContent() {
           <span>Subtotal</span>
           <MoneyText value={cart.data.subtotal} />
         </p>
-        <p className={META}>
-          {bag.isGuest
-            ? 'Sign in to check out. Your bag comes with you, and delivery options and your total are shown there.'
-            : 'Delivery options and your total are shown at checkout.'}
-        </p>
-        <NextLink
-          href={bag.isGuest ? GUEST_CHECKOUT_HREF : '/checkout'}
-          onClick={close}
-          className={buttonClasses({ fullWidth: true, size: 'lg', className: 'cta' })}
-        >
-          {bag.isGuest ? 'Sign in to check out' : 'Checkout'}
-        </NextLink>
+        <p className={META}>{WHATSAPP_ORDER_NOTE}</p>
+        <WhatsAppOrderButton bag={cart.data} onClick={close} />
         <NextLink
           href="/cart"
           onClick={close}

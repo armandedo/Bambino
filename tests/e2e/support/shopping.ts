@@ -77,7 +77,8 @@ export async function addShoppingItem(page: Page) {
 }
 
 export async function chooseDeliveryAndPlaceOrder(page: Page) {
-  await page.getByRole('link', { name: 'Go to checkout', exact: true }).click();
+  // The bag orders on WhatsApp; checkout is opened by its address.
+  await page.goto('/checkout', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('button', { name: 'Place order and pay' })).toBeDisabled();
   const newAddress = page.getByRole('form', { name: 'New address' });
   const savedAddress = page.locator('input[name="address"]').first();
