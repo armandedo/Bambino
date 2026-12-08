@@ -3,7 +3,6 @@ import { EmptyState, MoneyText, buttonClasses } from '@bambino/ui';
 import { X } from 'lucide-react';
 import NextLink from 'next/link';
 import type { ReactNode } from 'react';
-import { ApiErrorState } from '@/components/api-error';
 import { ProductCard } from '@/components/product-card';
 import { load } from '@/lib/api';
 import { SHOP_AGES, shopAgeBySlug } from '@/lib/shop-ages';
@@ -89,6 +88,8 @@ export async function ShopView({
     first: SHOP_PAGE_SIZE,
     ...(state.after ? { after: state.after } : {}),
   });
+  // An API failure goes to the error boundary as a 500, so search engines never see an error message as a page.
+  if (!products.ok) throw products.error;
 
   const title = state.q
     ? `Results for “${state.q}”`
@@ -183,9 +184,7 @@ export async function ShopView({
         ) : null}
       </div>
 
-      {!products.ok ? (
-        <ApiErrorState error={products.error} what="the shop" />
-      ) : items.length === 0 ? (
+      {items.length === 0 ? (
         <EmptyState
           title={narrowed ? 'No clothes match these filters' : 'Nothing here yet'}
           description={

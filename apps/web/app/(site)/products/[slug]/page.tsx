@@ -5,7 +5,6 @@ import NextLink from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { AddToCart } from '@/components/add-to-cart';
-import { ApiErrorState } from '@/components/api-error';
 import { ProductCard } from '@/components/product-card';
 import { ProductChoiceProvider } from '@/components/storefront/product-choice';
 import { ProductGallery } from '@/components/storefront/product-gallery';
@@ -31,13 +30,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
   const result = await load(ProductQuery, { slug });
-  if (!result.ok) {
-    return (
-      <div className="retail-container py-10">
-        <ApiErrorState error={result.error} what="this product" />
-      </div>
-    );
-  }
+  // Real status codes for search engines: an API failure is a 500 (temporary, through the error boundary), an
+  // unknown or deleted product a 404. Neither may stream as a 200 page, so this route has no loading.tsx.
+  if (!result.ok) throw result.error;
   const product = result.data.product;
   if (!product) notFound();
 
