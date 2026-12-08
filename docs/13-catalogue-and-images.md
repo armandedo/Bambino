@@ -68,6 +68,22 @@ garment details, no logos or brand names, no text, no loose neck ties or detacha
 suggests an unsafe sleep setup. For real stock, photograph the real garment: a picture must not promise a colour,
 fabric or feature the product does not have.
 
+### The shop's smaller copies
+
+Every product photo has two files: the original exactly as uploaded, which is never changed or deleted, and a
+smaller copy for the shop to show (at most 1600 pixels on the longest side, WebP, at most 1 MB), stored next to it
+as `<key>.display.webp`. The API gives the shop the copy as `url` once it has checked it (`media_assets.display_*`,
+migration 0013), and the original as `originalUrl`; without a checked copy `url` is the original.
+
+- **New photos**: the admin makes the copy in the browser and uploads both. If the copy cannot be made, the photo is
+  still added and the shop shows the original.
+- **Photos already in the catalogue**: `pnpm --filter @bambino/api photos:copies` reports what it would do;
+  add `--apply` to upload the copies and record them. It only reads originals and skips photos that have a copy.
+  Run migration 0013 first, then the API with this change, then the script.
+
+Measured on the catalogue in December 2026: 32 photos, 53.5 MB of originals (1.7 MB each on average), 4.1 MB of
+copies (131 KB on average, the largest 357 KB).
+
 ## 13.4 Not built yet
 
 - A **colour filter** on the shop page (colour is currently chosen on the product page).

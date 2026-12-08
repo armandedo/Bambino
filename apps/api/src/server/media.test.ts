@@ -17,6 +17,12 @@ const CREATE_UPLOAD = `mutation ($productId: ID!, $type: String!, $size: Int!) {
 const ATTACH = `mutation ($productId: ID!, $assetId: ID!) {
   adminAddProductImage(productId: $productId, mediaAssetId: $assetId, altText: "Folded bodysuit") { images { id url altText } } }`;
 const REMOVE = 'mutation ($id: ID!) { adminRemoveProductImage(imageId: $id) { images { id } } }';
+const CREATE_COPY = `mutation ($assetId: ID!, $type: String!, $size: Int!) {
+  adminCreateProductImageCopyUpload(mediaAssetId: $assetId, contentType: $type, byteSize: $size) {
+    uploadUrl method headers { name value } } }`;
+const ATTACH_BOTH = `mutation ($productId: ID!, $assetId: ID!) {
+  adminAddProductImage(productId: $productId, mediaAssetId: $assetId, altText: "Folded bodysuit") {
+    images { id url originalUrl } } }`;
 
 async function productId(slug: string): Promise<string> {
   const response = await t.gql('query ($slug: String!) { product(slug: $slug) { id } }', { slug });
@@ -77,6 +83,60 @@ describe('product images', () => {
     ).toBe('IMAGE_ALREADY_ATTACHED');
     const removed = await t.gql(REMOVE, { id: images[0]?.id }, { token: admin.accessToken });
     expect(removed.data?.adminRemoveProductImage).toEqual({ images: [] });
+  });
+
+  it('shows a checked smaller copy in the shop and keeps the original', async () => {
+    const admin = await t.registerStaff('CONTENT_MANAGER');
+    const id = await productId('seed-organic-cotton-bodysuit');
+    const upload = async (type: string, size: number) => {
+      const response = await t.gql(
+        CREATE_UPLOAD,
+        { productId: id, type, size },
+        { token: admin.accessToken },
+      );
+      const assetId = (response.data?.adminCreateProductImageUpload as { mediaAssetId: string }).mediaAssetId;
+      const key = t.storage.uploads.at(-1) ?? '';
+      t.storage.put(key, { contentType: type, byteSize: size });
+      return { assetId, key };
+    };
+    const copy = (assetId: string, type: string, size: number) =>
+      t.gql(CREATE_COPY, { assetId, type, size }, { token: admin.accessToken });
+
+    // A 3 MB PNG with a 180 KB WebP copy: the shop is given the copy, the original stays available.
+    const photo = await upload('image/png', 3_000_000);
+    const reserved = await copy(photo.assetId, 'image/webp', 180_000);
+    expect(reserved.errors).toBeUndefined();
+    const copyKey = t.storage.uploads.at(-1) ?? '';
+    expect(copyKey).toBe(photo.key.replace(/\.png$/, '.display.webp'));
+    t.storage.put(copyKey, { contentType: 'image/webp', byteSize: 180_000 });
+    const attached = await t.gql(
+      ATTACH_BOTH,
+      { productId: id, assetId: photo.assetId },
+      { token: admin.accessToken },
+    );
+    const images = (attached.data?.adminAddProductImage as { images: { url: string; originalUrl: string }[] })
+      .images;
+    expect(images.at(-1)).toMatchObject({
+      url: `http://storage.test/${copyKey}`,
+      originalUrl: `http://storage.test/${photo.key}`,
+    });
+    expect(t.storage.objects.has(photo.key)).toBe(true);
+
+    // A copy that never arrived is dropped: the shop shows the original.
+    const missing = await upload('image/jpeg', 2_000_000);
+    await copy(missing.assetId, 'image/webp', 150_000);
+    const withoutCopy = await t.gql(
+      ATTACH_BOTH,
+      { productId: id, assetId: missing.assetId },
+      { token: admin.accessToken },
+    );
+    expect((withoutCopy.data?.adminAddProductImage as { images: { url: string }[] }).images.at(-1)?.url).toBe(
+      `http://storage.test/${missing.key}`,
+    );
+
+    // Copies over 1 MB, or of another type, are refused before any upload.
+    expect(errorCode(await copy(missing.assetId, 'image/webp', 2_000_000))).toBe('VALIDATION_FAILED');
+    expect(errorCode(await copy(missing.assetId, 'image/png', 100_000))).toBe('VALIDATION_FAILED');
   });
 
   it('rejects unsupported types, oversized files, mismatched uploads and other products', async () => {

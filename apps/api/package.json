@@ -11,6 +11,8 @@
     "launch:check": "tsx src/scripts/launch-check.ts",
     "storage:init": "tsx src/scripts/storage-init.ts",
     "catalogue:images": "tsx src/scripts/catalogue-images.ts",
+    "catalogue:corrections": "tsx src/scripts/catalogue-corrections.ts",
+    "photos:copies": "tsx src/scripts/photo-copies.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
@@ -33,6 +35,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261005.1",
+    "sharp": "0.35.5",
     "tsx": "^4.23.15",
     "wrangler": "^4.147.0"
   }

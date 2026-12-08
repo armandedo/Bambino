@@ -128,10 +128,19 @@ describe('next.config headers', () => {
 describe('proxy', () => {
   afterEach(() => vi.unstubAllEnvs());
 
+  it('sends old shop links and capital letters to the one lowercase clean address, with a 301', () => {
+    const shop = proxy(new NextRequest('https://bambino.rw/shop?category=dresses&size=2-3Y'));
+    expect(shop.status).toBe(301);
+    expect(shop.headers.get('location')).toBe('https://bambino.rw/dresses?size=2-3Y');
+    const upper = proxy(new NextRequest('https://bambino.rw/Baby/Sleepwear?q=Hat'));
+    expect(upper.status).toBe(301);
+    expect(upper.headers.get('location')).toBe('https://bambino.rw/baby/sleepwear?q=Hat');
+  });
+
   it('sets the same nonce CSP on the request (for Next to read) and the response, fresh each time', () => {
     vi.stubEnv('NEXT_PUBLIC_API_URL', 'https://api.bambino.rw/graphql');
-    const first = proxy(new NextRequest('https://bambino.rw/shop'));
-    const second = proxy(new NextRequest('https://bambino.rw/shop'));
+    const first = proxy(new NextRequest('https://bambino.rw/baby'));
+    const second = proxy(new NextRequest('https://bambino.rw/baby'));
     const csp = first.headers.get('Content-Security-Policy') ?? '';
     expect(csp).toMatch(/'nonce-[A-Za-z0-9+/=]+'/);
     expect(csp).toContain('https://api.bambino.rw');

@@ -106,7 +106,7 @@ export function buildHighlights(input: HighlightInput): Highlight[] {
     note: mobileMoneyLive
       ? 'Mobile money is approved on your phone with your PIN.'
       : PAY_ON_DELIVERY_POLICY.enabled
-        ? 'Pay when your order arrives: approve the request on your phone at the door. No cash.'
+        ? 'Pay when your order arrives: approve the request on your phone at the door.'
         : 'Payment options are shown at checkout.',
   };
 

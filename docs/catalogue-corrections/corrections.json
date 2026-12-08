@@ -1,0 +1,885 @@
+{
+  "note": "Catalogue corrections reviewed in docs/17-catalogue-audit.md. Applied by `pnpm --filter @bambino/api catalogue:corrections`. Never changes prices, stock, SKUs, IDs or web addresses.",
+  "categories": [
+    {
+      "slug": "outfits-sets",
+      "name": "Outfits & sets"
+    },
+    {
+      "slug": "skirts-shorts",
+      "name": "Skirts & shorts"
+    }
+  ],
+  "products": [
+    {
+      "id": "05969f0f-1830-4264-ba57-626f3f2a5e8f",
+      "slug": "animal-pajama-set",
+      "expectName": "Animal Pajama Set",
+      "set": {
+        "name": "Pink Christmas Animal Pyjama Set",
+        "description": "Includes 2 pieces: a shirt and matching trousers. Pink pyjamas printed with festive animals, green Christmas trees and stars. The long-sleeved shirt has a collar and buttons down the front.",
+        "material": null
+      },
+      "variants": [
+        {
+          "id": "f6725a45-a449-4b37-a7a2-7644d4df50d6",
+          "sku": "ANIMAL-PAJAMA-SET-PINK-03M",
+          "expectColor": "PINK",
+          "color": "Pink"
+        },
+        {
+          "id": "1c6dd10a-8eba-4da1-8822-476ea6686562",
+          "sku": "ANIMAL-PAJAMA-SET-PINK-36M",
+          "expectColor": "PINK",
+          "color": "Pink"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Pink pyjamas printed with festive animals, green Christmas trees and stars. The long-sleeved shirt has a collar and buttons down the front."
+        }
+      ]
+    },
+    {
+      "id": "3a70b528-6a4d-4131-8fe7-a31c53c69230",
+      "slug": "baby-bibs",
+      "expectName": "Baby Bibs",
+      "set": {
+        "name": "Baby Bib",
+        "description": "Includes 1 bib. Choose the style you want from the options: you receive the style you select.",
+        "material": null,
+        "active": false
+      },
+      "variants": [
+        {
+          "id": "96ef0f19-67a0-49de-9826-840634c1e310",
+          "sku": "BABY-BIBS-CREAM-03M",
+          "expectColor": "Cream",
+          "color": "Cream spotted bib"
+        },
+        {
+          "id": "547a7689-fc2b-44cb-8381-10982161d52a",
+          "sku": "BABY-BIBS-PINK-03M",
+          "expectColor": "Pink",
+          "color": "Pink bandana bib"
+        },
+        {
+          "id": "c947098d-969a-443a-8354-284d3be140e7",
+          "sku": "BABY-BIBS-WHITE-03M",
+          "expectColor": "White",
+          "active": false
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Six baby bibs in two shapes, round and bandana, in blue, cream, green, beige, pink and grey."
+        },
+        {
+          "position": 2,
+          "altText": "Cream spotted bib, round with a side fastening."
+        },
+        {
+          "position": 3,
+          "altText": "Pink bandana bib, with a popper fastening."
+        }
+      ]
+    },
+    {
+      "id": "409a05cd-47bf-4173-bb52-c9a0c597d527",
+      "slug": "baby-bodysuit",
+      "expectName": "Baby Bodysuit",
+      "set": {
+        "name": "Bodysuits and Dungarees Bundle, 4 Pieces",
+        "description": "Includes 4 pieces: three bodysuits and a pair of dungarees. A coral long-sleeved bodysuit with a bunny print, a pink striped strappy bodysuit, a floral long-sleeved bodysuit and pink gingham dungarees.",
+        "material": null,
+        "category": "outfits-sets",
+        "active": false
+      },
+      "variants": [
+        {
+          "id": "598a2515-6791-4cac-b7a2-0829caed84db",
+          "sku": "BABY-BODYSUIT-PINK-03M",
+          "expectColor": "Pink",
+          "color": "Multicolour"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "A coral long-sleeved bodysuit with a bunny print, a pink striped strappy bodysuit, a floral long-sleeved bodysuit and pink gingham dungarees."
+        }
+      ]
+    },
+    {
+      "id": "bb40a83d-11d8-4797-bd18-d59ffaa1695b",
+      "slug": "baby-bodysuits-2",
+      "expectName": "Baby Bodysuits",
+      "set": {
+        "name": "Baby Bodysuit",
+        "description": "Includes 1 bodysuit. A bodysuit with an envelope neckline and poppers. Choose the colour you want from the options.",
+        "material": null,
+        "active": false
+      },
+      "variants": [
+        {
+          "id": "d95809fa-9af3-4da4-b307-5f9de4673fb1",
+          "sku": "BABY-BODYSUITS-2-ANDLIGHTGREY-36M",
+          "expectColor": "And light grey",
+          "color": "Light grey"
+        },
+        {
+          "id": "4fa4d54e-ff5a-4df7-9477-61b685bc767e",
+          "sku": "BABY-BODYSUITS-2-PASTELBLUE-36M",
+          "expectColor": "Pastel blue",
+          "active": false
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Seven baby bodysuits, short and long sleeved, in blue, beige, pink, cream, green and grey."
+        }
+      ]
+    },
+    {
+      "id": "2574e344-1b2f-4a72-923e-d38ae75eb53b",
+      "slug": "baby-hats-and-caps",
+      "expectName": "baby hats and caps",
+      "set": {
+        "name": "Baby Hat",
+        "description": "Includes 1 hat. A soft baby hat.",
+        "material": null,
+        "active": false
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Nine baby hats in beanie and knotted styles, in cream, blue, green, beige, grey and pink."
+        }
+      ]
+    },
+    {
+      "id": "970c7140-2bac-41b0-9a55-a4059041b496",
+      "slug": "baby-receiving-blankets",
+      "expectName": "baby receiving blankets",
+      "set": {
+        "name": "Baby Receiving Blanket",
+        "description": "Includes 1 blanket. Choose the style you want from the options: you receive the style you select.",
+        "material": null,
+        "active": false
+      },
+      "variants": [
+        {
+          "id": "901e1648-f11e-4dbb-9c11-5d54e7bb2184",
+          "sku": "BABY-RECEIVING-BLANKETS-CREAM-03M",
+          "expectColor": "Cream",
+          "active": false
+        },
+        {
+          "id": "db556e41-b00a-432c-b499-a4464d222c89",
+          "sku": "BABY-RECEIVING-BLANKETS-OATMEALBEIGE-03M",
+          "expectColor": "Oatmeal beige",
+          "color": "Oatmeal beige leaf print"
+        },
+        {
+          "id": "c42f904e-0779-4abb-9da5-4810cacf497d",
+          "sku": "BABY-RECEIVING-BLANKETS-PASTELBLUE-03M",
+          "expectColor": "Pastel blue",
+          "color": "Pastel blue cloud print"
+        },
+        {
+          "id": "9c998b46-4e29-4262-bf09-e3c65a0af8b6",
+          "sku": "BABY-RECEIVING-BLANKETS-SAGEGREEN-03M",
+          "expectColor": "Sage green",
+          "color": "Sage green leaf print"
+        },
+        {
+          "id": "9e7f742f-e7bd-4554-b58d-2d99103cd833",
+          "sku": "BABY-RECEIVING-BLANKETS-CREAM-36M",
+          "expectColor": "Cream",
+          "active": false
+        },
+        {
+          "id": "580aafc5-9c05-4083-961d-df6fe45b130d",
+          "sku": "BABY-RECEIVING-BLANKETS-OATMEALBEIGE-36M",
+          "expectColor": "Oatmeal beige",
+          "color": "Oatmeal beige leaf print"
+        },
+        {
+          "id": "3efaa8a6-70f1-4cd6-8b8e-ed093811f0fb",
+          "sku": "BABY-RECEIVING-BLANKETS-PASTELBLUE-36M",
+          "expectColor": "Pastel blue",
+          "color": "Pastel blue cloud print"
+        },
+        {
+          "id": "4999e684-8531-4cfd-9620-0f1b4ecef8c3",
+          "sku": "BABY-RECEIVING-BLANKETS-SAGEGREEN-36M",
+          "expectColor": "Sage green",
+          "color": "Sage green leaf print"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Six folded receiving blankets in sage green, cream, blue, pink and beige."
+        },
+        {
+          "position": 2,
+          "altText": "Sage green leaf print. Receiving blanket."
+        },
+        {
+          "position": 3,
+          "altText": "Pastel blue cloud print. Receiving blanket."
+        },
+        {
+          "position": 4,
+          "altText": "Blush pink. Receiving blanket."
+        },
+        {
+          "position": 5,
+          "altText": "Oatmeal beige leaf print. Receiving blanket."
+        }
+      ]
+    },
+    {
+      "id": "bebd4ec7-6fdb-4b34-86db-61c2a6e4fef7",
+      "slug": "baby-shirts-and-rompers",
+      "expectName": "baby shirts & rompers",
+      "set": {
+        "name": "Baby Shirts and Rompers",
+        "description": "Baby shirts and rompers.",
+        "material": null,
+        "active": false
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Six baby garments: three bodysuits, two long rompers and a T-shirt, in cream, blue, green, beige, pink and grey."
+        }
+      ]
+    },
+    {
+      "id": "f0d28c95-3a29-43cf-b309-af193ee1bca4",
+      "slug": "baby-socks-and-booties",
+      "expectName": "Baby Socks and Booties",
+      "set": {
+        "name": "Baby Socks and Booties",
+        "description": "Includes 1 matching pair. Baby socks and booties.",
+        "material": null,
+        "active": false
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Nine pairs of baby socks and booties in assorted colours."
+        }
+      ]
+    },
+    {
+      "id": "56cfe2cf-7a5a-4906-a4f4-ede92bbf600a",
+      "slug": "beige-trousers-outfit",
+      "expectName": "Beige Trousers Outfit",
+      "set": {
+        "name": "Pastel Check Shirt and Beige Trousers Outfit",
+        "description": "Includes 2 pieces: a shirt and trousers. Long-sleeved shirt in a pastel check with a pointed collar and buttons, and beige trousers with back pockets and belt loops.",
+        "material": null,
+        "category": "outfits-sets"
+      },
+      "variants": [
+        {
+          "id": "c6008be2-e655-4843-8137-cbcae7304987",
+          "sku": "BEIGE-TROUSERS-OUTFIT-BEIGE-1824M",
+          "expectColor": "Beige",
+          "color": "Pastel check and beige"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Long-sleeved shirt in a pastel check with a pointed collar and buttons, and beige trousers with back pockets and belt loops."
+        }
+      ]
+    },
+    {
+      "id": "3728234a-6a9b-47b8-9cbf-b8cccb0205f7",
+      "slug": "blue-drawstring-denim-shorts",
+      "expectName": "Blue Drawstring Denim Shorts",
+      "set": {
+        "name": "Blue Drawstring Denim Shorts",
+        "description": "Blue denim-look shorts with an elasticated waist, a drawstring, front pockets and contrast stitching.",
+        "material": null,
+        "category": "skirts-shorts"
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Blue denim-look shorts with an elasticated waist, a drawstring, front pockets and contrast stitching."
+        }
+      ]
+    },
+    {
+      "id": "16accbef-6e06-4c83-8bae-f36506e17286",
+      "slug": "bodysuit-collection",
+      "expectName": "Bodysuit Collection",
+      "set": {
+        "name": "Graphic Bodysuit Bundle, 4 Pieces",
+        "description": "Includes 4 bodysuits: one orange short-sleeved, two yellow short-sleeved and one grey striped long-sleeved. Bodysuits with animal graphics and lettering, envelope necklines and poppers.",
+        "material": null,
+        "active": false
+      },
+      "variants": [
+        {
+          "id": "a3b405f5-62b2-40e1-a624-04c64921a409",
+          "sku": "BODYSUIT-COLLECTION-CREAM-1824M",
+          "expectColor": "Cream",
+          "color": "Assorted colours"
+        },
+        {
+          "id": "46f73dca-8b45-41b4-9046-32b65bc17101",
+          "sku": "BODYSUIT-COLLECTION-GREY-1824M",
+          "expectColor": "Grey",
+          "active": false,
+          "retain": "BODYSUIT-COLLECTION-CREAM-1824M"
+        },
+        {
+          "id": "fe41012f-891c-406f-9c87-3159d700a25d",
+          "sku": "BODYSUIT-COLLECTION-ORANGE-1824M",
+          "expectColor": "Orange",
+          "active": false,
+          "retain": "BODYSUIT-COLLECTION-CREAM-1824M"
+        },
+        {
+          "id": "0d531917-75a1-4edf-b9d9-b4850b562cec",
+          "sku": "BODYSUIT-COLLECTION-WHITE-1824M",
+          "expectColor": "White",
+          "active": false,
+          "retain": "BODYSUIT-COLLECTION-CREAM-1824M"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Bodysuits with animal graphics and lettering, envelope necklines and poppers."
+        }
+      ]
+    },
+    {
+      "id": "d8bbf25f-01d1-44f4-a781-9afbb7f5359d",
+      "slug": "cream-mushroom-print-trousers",
+      "expectName": "Cream Mushroom-Print Trousers",
+      "set": {
+        "name": "Cream Mushroom-Print Trousers",
+        "description": "Cream trousers printed with teal, ochre and rust mushrooms, with an elasticated waist, a drawstring and gathered ankle cuffs.",
+        "material": null
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Cream trousers printed with teal, ochre and rust mushrooms, with an elasticated waist, a drawstring and gathered ankle cuffs."
+        }
+      ]
+    },
+    {
+      "id": "3c2e092c-41dd-401c-9f97-3d4952470d86",
+      "slug": "denim-skirt",
+      "expectName": "Denim Skirt",
+      "set": {
+        "name": "Blue Denim Skirt with Red and White Trim",
+        "description": "Blue denim skirt with front pockets, a red paisley waist tie, a red paisley ruffle and white lace along the hem.",
+        "material": null,
+        "category": "skirts-shorts"
+      },
+      "variants": [
+        {
+          "id": "6bc11890-854a-4926-91d4-5ba90a415a6c",
+          "sku": "DENIM-SKIRT-BLUE-23Y",
+          "expectColor": "Blue",
+          "color": "Blue with red and white trim"
+        },
+        {
+          "id": "b5e90417-dc2e-496b-80ec-87e5ef46b54e",
+          "sku": "DENIM-SKIRT-RED-23Y",
+          "expectColor": "Red",
+          "active": false,
+          "retain": "DENIM-SKIRT-BLUE-23Y"
+        },
+        {
+          "id": "6131ed89-934b-484d-b33c-093b199bdce8",
+          "sku": "DENIM-SKIRT-WHITE-23Y",
+          "expectColor": "White",
+          "active": false,
+          "retain": "DENIM-SKIRT-BLUE-23Y"
+        },
+        {
+          "id": "ccde0679-ad8c-492e-b776-56b2a4691eca",
+          "sku": "DENIM-SKIRT-BLUE-34Y",
+          "expectColor": "Blue",
+          "color": "Blue with red and white trim"
+        },
+        {
+          "id": "ff6b0e89-d2e1-41bd-aee4-f1754be4e5f4",
+          "sku": "DENIM-SKIRT-RED-34Y",
+          "expectColor": "Red",
+          "active": false,
+          "retain": "DENIM-SKIRT-BLUE-34Y"
+        },
+        {
+          "id": "32ff2f75-a4a3-4f4e-a11c-412000e7c43b",
+          "sku": "DENIM-SKIRT-WHITE-34Y",
+          "expectColor": "White",
+          "active": false,
+          "retain": "DENIM-SKIRT-BLUE-34Y"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Blue denim skirt with front pockets, a red paisley waist tie, a red paisley ruffle and white lace along the hem."
+        }
+      ]
+    },
+    {
+      "id": "0a884d44-0913-4610-b2bc-61d02c5642fc",
+      "slug": "everyday-leggings",
+      "expectName": "Everyday Leggings",
+      "set": {
+        "name": "Grey Everyday Leggings",
+        "description": "Light grey marl leggings with an elasticated waist. They pull on and have open ankles.",
+        "material": null,
+        "category": "trousers"
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Light grey marl leggings with an elasticated waist. They pull on and have open ankles."
+        }
+      ]
+    },
+    {
+      "id": "e89e052d-ab91-4a3f-9c78-ea92472cc36e",
+      "slug": "football-jersey",
+      "expectName": "Football Jersey",
+      "set": {
+        "name": "Lime Green Football Jersey",
+        "description": "Short-sleeved football jersey in lime green with a V-neck, navy and white shoulder panels, printed emblems and contrast sleeve trim.",
+        "material": null
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Short-sleeved football jersey in lime green with a V-neck, navy and white shoulder panels, printed emblems and contrast sleeve trim."
+        }
+      ]
+    },
+    {
+      "id": "6709eb97-b895-434c-8282-65d519009e36",
+      "slug": "gnome-footed-sleeper",
+      "expectName": "Gnome Footed Sleeper",
+      "set": {
+        "name": "Green Christmas Gnome Footed Sleeper",
+        "description": "Green long-sleeved sleeper printed with colourful Christmas gnomes and snowflakes, with a zip front, matching cuffs and enclosed feet.",
+        "material": null
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Green long-sleeved sleeper printed with colourful Christmas gnomes and snowflakes, with a zip front, matching cuffs and enclosed feet."
+        }
+      ]
+    },
+    {
+      "id": "a18fef10-8e70-459d-b9e2-b6b6d854bf95",
+      "slug": "green-dinosaur-footed-sleeper",
+      "expectName": "Green Dinosaur Footed Sleeper",
+      "set": {
+        "name": "Green Dinosaur Footed Sleeper",
+        "description": "Green zip-front sleeper printed with colourful dinosaurs and bones, with a lime neckline and cuffs and enclosed feet.",
+        "material": null
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Green zip-front sleeper printed with colourful dinosaurs and bones, with a lime neckline and cuffs and enclosed feet."
+        }
+      ]
+    },
+    {
+      "id": "943cc9fe-378c-4574-8f28-1d7e3c679f54",
+      "slug": "grinch-christmas-pajama",
+      "expectName": "Grinch Christmas pajama",
+      "set": {
+        "name": "Grinch Christmas Pyjama Set",
+        "description": "Includes 2 pieces: a top and trousers. A red Grinch-print top with green sleeves and neckline, and green trousers printed with gnomes.",
+        "material": null
+      },
+      "variants": [
+        {
+          "id": "cf4684dd-6951-4e52-b4aa-f9542932cbe5",
+          "sku": "GRINCH-CHRISTMAS-PAJAMA-GREEN-1824M",
+          "expectColor": "Green",
+          "color": "Red and green"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "A red Grinch-print top with green sleeves and neckline, and green trousers printed with gnomes."
+        }
+      ]
+    },
+    {
+      "id": "fb905e8d-2e23-4206-ab04-1ea7e3916d72",
+      "slug": "hooded-bathrobe",
+      "expectName": "Hooded Bathrobe",
+      "set": {
+        "name": "Light Blue Truck-Print Hooded Bathrobe",
+        "description": "Includes the matching tie belt. Light blue plush bathrobe printed with colourful trucks, fire engines and stars, with a hood, long sleeves and a wrap front.",
+        "material": null,
+        "category": "sleepwear"
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Light blue plush bathrobe printed with colourful trucks, fire engines and stars, with a hood, long sleeves and a wrap front."
+        }
+      ]
+    },
+    {
+      "id": "03857121-5508-465b-be6e-f3a2814eefd2",
+      "slug": "ivory-plush-zip-front-vest",
+      "expectName": "Ivory Plush Zip-Front Vest",
+      "set": {
+        "name": "Ivory Plush Zip-Front Gilet",
+        "description": "Ivory sleeveless jacket with a textured plush finish, a stand collar, a front zip and two patch pockets.",
+        "material": null,
+        "category": "outerwear"
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Ivory sleeveless jacket with a textured plush finish, a stand collar, a front zip and two patch pockets."
+        }
+      ]
+    },
+    {
+      "id": "405ecebb-4916-4a98-9b53-57d00e5e5034",
+      "slug": "multicolour-floral-skort",
+      "expectName": "Multicolour Floral Skort",
+      "set": {
+        "name": "Floral Skort",
+        "description": "Floral skort in pink, blue, peach and green on a light background, with a gathered waist, a white drawstring and a layered hem.",
+        "material": null,
+        "category": "skirts-shorts"
+      },
+      "variants": [
+        {
+          "id": "6af4a9d3-2301-4c43-91b6-f17aff98c31a",
+          "sku": "MULTICOLOUR-FLORAL-SKORT-WHITE-1218M",
+          "expectColor": "White",
+          "color": "Multicolour floral"
+        },
+        {
+          "id": "c0a111d2-b4d3-48b6-bdf2-3d2c8c8c13a1",
+          "sku": "MULTICOLOUR-FLORAL-SKORT-WHITE-1824M",
+          "expectColor": "White",
+          "color": "Multicolour floral"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Floral skort in pink, blue, peach and green on a light background, with a gathered waist, a white drawstring and a layered hem."
+        }
+      ]
+    },
+    {
+      "id": "d930bb01-93b5-46e2-8a73-a74418b041dc",
+      "slug": "polka-dot-trousers-set",
+      "expectName": "Polka-Dot Trousers Set",
+      "set": {
+        "name": "Flamingo Top and Polka-Dot Trousers Set",
+        "description": "Includes 2 pieces: a top and trousers. A striped top with two pink flamingos, and orange polka-dot trousers with an elasticated waist and ribbed ankle cuffs.",
+        "material": null,
+        "category": "outfits-sets"
+      },
+      "variants": [
+        {
+          "id": "7c227f72-0d8f-4d76-ae0b-b74747f3a257",
+          "sku": "POLKA-DOT-TROUSERS-SET-ORANGE-1824M",
+          "expectColor": "Orange",
+          "color": "Navy stripe and orange"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "A striped top with two pink flamingos, and orange polka-dot trousers with an elasticated waist and ribbed ankle cuffs."
+        }
+      ]
+    },
+    {
+      "id": "408eda37-9250-46cb-8b9f-b6de9921849e",
+      "slug": "red-occasion-dress",
+      "expectName": "Red Occasion Dress",
+      "set": {
+        "name": "Red Velvet-Look Occasion Dress",
+        "description": "Red velvet-look dress with short sleeves, a rounded collar, a trimmed waist and a wide satin-look border at the hem.",
+        "material": null
+      },
+      "variants": [
+        {
+          "id": "67bd2062-5001-4236-be1f-1736f261e89b",
+          "sku": "RED-OCCASION-DRESS-RED-1824M",
+          "expectColor": "RED",
+          "color": "Red"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Red velvet-look dress with short sleeves, a rounded collar, a trimmed waist and a wide satin-look border at the hem."
+        }
+      ]
+    },
+    {
+      "id": "a3a9547a-435d-492e-9537-df44daa475d9",
+      "slug": "romper-collection",
+      "expectName": "Romper Collection",
+      "set": {
+        "name": "Bodysuit and Romper Bundle, 6 Pieces",
+        "description": "Includes 6 pieces: five bodysuits and one short romper. Floral, leaf, animal and bee prints. The bodysuits are strappy, sleeveless, short-sleeved and long-sleeved; the romper is yellow.",
+        "material": null,
+        "active": false
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Floral, leaf, animal and bee prints. The bodysuits are strappy, sleeveless, short-sleeved and long-sleeved; the romper is yellow."
+        }
+      ]
+    },
+    {
+      "id": "d65a88fd-01e9-4c12-a6b8-57d36b86ebfd",
+      "slug": "sleeve-top",
+      "expectName": "Sleeve Top",
+      "set": {
+        "name": "\"Take Me to Paris\" Long-Sleeve Top",
+        "description": "Pale blue long-sleeved top printed with the Eiffel Tower, stars, a crescent moon and the words \"Take Me to Paris\". Round neck with a cut-out at the back.",
+        "material": null,
+        "category": "shirts"
+      },
+      "variants": [
+        {
+          "id": "a61adba5-b6de-4bd2-b6ac-d234655c0bb2",
+          "sku": "SLEEVE-TOP-PALEBLUENAVY-23Y",
+          "expectColor": "Pale Blue / Navy",
+          "color": "Pale blue"
+        },
+        {
+          "id": "303eba1d-c733-4c82-bac1-8458aae614b5",
+          "sku": "SLEEVE-TOP-PALEBLUENAVY-34Y",
+          "expectColor": "Pale Blue / Navy",
+          "color": "Pale blue"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Pale blue long-sleeved top printed with the Eiffel Tower, stars, a crescent moon and the words \"Take Me to Paris\". Round neck with a cut-out at the back."
+        }
+      ]
+    },
+    {
+      "id": "51795670-7c72-46b5-bcb7-189c3f2695a9",
+      "slug": "snowman-pajama-set",
+      "expectName": "Snowman Pajama Set",
+      "set": {
+        "name": "Reindeer Top and Snowman Trousers Pyjama Set",
+        "description": "Includes 2 pieces: a top and trousers. A red plush long-sleeved top printed with reindeer, with a stand collar and a short zip, and pink trousers printed with snowmen, winter hats and mittens.",
+        "material": null
+      },
+      "variants": [
+        {
+          "id": "b229e997-4e92-45f0-912a-fd70b64c4fe9",
+          "sku": "SNOWMAN-PAJAMA-SET-RED-03M",
+          "expectColor": "Red",
+          "color": "Red and pink"
+        },
+        {
+          "id": "357b48bc-e9cb-4b90-be12-07134f9e393b",
+          "sku": "SNOWMAN-PAJAMA-SET-RED-36M",
+          "expectColor": "Red",
+          "color": "Red and pink"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "A red plush long-sleeved top printed with reindeer, with a stand collar and a short zip, and pink trousers printed with snowmen, winter hats and mittens."
+        }
+      ]
+    },
+    {
+      "id": "580253ce-dab3-461f-9d53-8123a8f50d20",
+      "slug": "trouser-collection",
+      "expectName": "Trouser Collection",
+      "set": {
+        "name": "Straight-Leg Trousers Bundle, 2 Pairs",
+        "description": "Includes 2 pairs of trousers: one beige and one brown. Straight-leg trousers with front pockets, belt loops and a button fastening.",
+        "material": null,
+        "active": false
+      },
+      "variants": [
+        {
+          "id": "b9fea075-cc76-465d-80c7-25e88b1ae6ef",
+          "sku": "TROUSER-COLLECTION-BEIGE-1824M",
+          "expectColor": "Beige",
+          "color": "Beige and brown"
+        },
+        {
+          "id": "7a197d2f-c774-4275-921e-1c9e92af06b0",
+          "sku": "TROUSER-COLLECTION-BROWN-1824M",
+          "expectColor": "Brown",
+          "active": false,
+          "retain": "TROUSER-COLLECTION-BEIGE-1824M"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Straight-leg trousers with front pockets, belt loops and a button fastening."
+        }
+      ]
+    },
+    {
+      "id": "9730688b-26f5-4f21-8be3-712a4a4af2e9",
+      "slug": "trousers",
+      "expectName": "Trousers",
+      "set": {
+        "name": "Printed Trousers Bundle, 2 Pairs",
+        "description": "Includes 2 pairs of trousers. Printed trousers with elasticated waists: one pair in turquoise with emoji and stars, one in olive grey with dinosaurs.",
+        "material": null,
+        "active": false
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Printed trousers with elasticated waists: one pair in turquoise with emoji and stars, one in olive grey with dinosaurs."
+        }
+      ]
+    },
+    {
+      "id": "8849b757-3a9f-44a9-8ece-5b6c46b89e06",
+      "slug": "trousers-outfit",
+      "expectName": "Trousers Outfit",
+      "set": {
+        "name": "Check Shirt and Beige Trousers Outfit",
+        "description": "Includes 2 pieces: a shirt and trousers. A red, navy and white check shirt with a pointed collar and contrast rolled cuffs, and beige trousers with pockets and belt loops.",
+        "material": null,
+        "category": "outfits-sets"
+      },
+      "variants": [
+        {
+          "id": "6135c53e-8f03-4aeb-94fd-6f07b28c749b",
+          "sku": "TROUSERS-OUTFIT-RED-1824M",
+          "expectColor": "RED",
+          "color": "Red check and beige"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "A red, navy and white check shirt with a pointed collar and contrast rolled cuffs, and beige trousers with pockets and belt loops."
+        }
+      ]
+    },
+    {
+      "id": "02ae95bb-9e89-4806-b64b-b57b662eaf46",
+      "slug": "trousers-outfit-2",
+      "expectName": "Trousers Outfit",
+      "set": {
+        "name": "Check Shirt and Brown Trousers Outfit",
+        "description": "Includes 2 pieces: a shirt and trousers. A red, navy and white check shirt with a collar and rolled cuffs, and brown trousers with pockets and belt loops.",
+        "material": null,
+        "category": "outfits-sets"
+      },
+      "variants": [
+        {
+          "id": "11ac7af8-5679-400a-9263-4ccef510a684",
+          "sku": "TROUSERS-OUTFIT-2-BROWN-1824M",
+          "expectColor": "Brown",
+          "color": "Red check and brown"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "A red, navy and white check shirt with a collar and rolled cuffs, and brown trousers with pockets and belt loops."
+        }
+      ]
+    },
+    {
+      "id": "92823692-cb54-4031-a744-714c1fdb0d95",
+      "slug": "turquoise-trousers",
+      "expectName": "Turquoise Trousers",
+      "set": {
+        "name": "Unicorn Top and Turquoise Trousers Outfit",
+        "description": "Includes 2 pieces: a top and trousers. An orange long-sleeved top with a Halloween unicorn print (a witch hat, bats and a pumpkin), and light turquoise trousers with an elasticated waist.",
+        "material": null,
+        "category": "outfits-sets"
+      },
+      "variants": [
+        {
+          "id": "d322d8fc-0f14-48dd-9001-17e34c0fb801",
+          "sku": "TURQUOISE-TROUSERS-ORANGE-23Y",
+          "expectColor": "Orange",
+          "color": "Orange and turquoise"
+        },
+        {
+          "id": "6f7acee0-46a7-48c6-84d0-b7b7135f1913",
+          "sku": "TURQUOISE-TROUSERS-ORANGE-34Y",
+          "expectColor": "Orange",
+          "color": "Orange and turquoise"
+        }
+      ],
+      "images": [
+        {
+          "position": 1,
+          "altText": "An orange long-sleeved top with a Halloween unicorn print (a witch hat, bats and a pumpkin), and light turquoise trousers with an elasticated waist."
+        }
+      ]
+    },
+    {
+      "id": "59082af2-548e-42d9-8bd5-e886caa73420",
+      "slug": "yellow-floral-dress",
+      "expectName": "Yellow Floral Dress",
+      "set": {
+        "name": "Yellow Floral Dress",
+        "description": "Yellow dress printed with white and pink flowers and green and navy leaves, with a round neck, cuffed sleeves and a gathered skirt.",
+        "material": null
+      },
+      "variants": [],
+      "images": [
+        {
+          "position": 1,
+          "altText": "Yellow dress printed with white and pink flowers and green and navy leaves, with a round neck, cuffed sleeves and a gathered skirt."
+        }
+      ]
+    }
+  ]
+}

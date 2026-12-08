@@ -4,9 +4,8 @@ import { trackRequests } from '../support/settle';
 
 const PUBLIC_PAGES = [
   '/',
-  '/shop',
-  '/shop/seed-footed-romper',
-  '/plans',
+  '/baby',
+  '/about',
   '/fit',
   '/how-it-works',
   '/sustainability',

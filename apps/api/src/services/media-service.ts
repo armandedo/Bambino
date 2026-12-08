@@ -9,6 +9,21 @@ import { AppError, parseInput } from './errors';
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
+/** The shop's copy of a photo: small enough to load quickly on a phone. */
+export const MAX_COPY_BYTES = 1024 * 1024;
+/** The longest side of the shop's copy, in pixels (the admin and the reprocessing script both use it). */
+export const COPY_LONG_EDGE = 1600;
+
+const COPY_TYPES: Record<string, string> = {
+  'image/webp': 'webp',
+  'image/jpeg': 'jpg',
+};
+
+/** Where an original's copy is stored: next to it, never in its place. */
+export function copyObjectKey(originalKey: string, contentType: string): string {
+  return `${originalKey.replace(/\.[a-z0-9]+$/i, '')}.display.${COPY_TYPES[contentType] ?? 'webp'}`;
+}
+
 const IMAGE_TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
@@ -19,6 +34,12 @@ const uploadSchema = z.object({
   productId: z.uuid(),
   contentType: z.enum(Object.keys(IMAGE_TYPES) as [string, ...string[]], 'validation.image.unsupported_type'),
   byteSize: z.number().int().min(1).max(MAX_IMAGE_BYTES, 'validation.image.too_large'),
+});
+
+const copySchema = z.object({
+  mediaAssetId: z.uuid(),
+  contentType: z.enum(Object.keys(COPY_TYPES) as [string, ...string[]], 'validation.image.unsupported_type'),
+  byteSize: z.number().int().min(1).max(MAX_COPY_BYTES, 'validation.image.too_large'),
 });
 
 const attachSchema = z.object({
@@ -67,6 +88,42 @@ export class MediaService {
     return { ...target, mediaAssetId: asset.id };
   }
 
+  /**
+   * Optional step between upload and attach: a signed URL for the shop's smaller copy of the photo, stored next to
+   * the original. The original is never replaced or deleted. Attaching checks the copy; a missing or wrong copy is
+   * simply dropped and the shop shows the original.
+   */
+  async createProductImageCopyUpload(
+    context: ServiceContext,
+    raw: { mediaAssetId: unknown; contentType: unknown; byteSize: unknown },
+  ): Promise<UploadTarget> {
+    requirePermission(context, 'product:write');
+    const input = parseInput(copySchema, raw);
+    const [asset] = await this.db
+      .select()
+      .from(schema.mediaAssets)
+      .where(eq(schema.mediaAssets.id, input.mediaAssetId));
+    if (!asset || asset.purpose !== 'PRODUCT_IMAGE') throw new AppError('NOT_FOUND', 'Upload not found.');
+
+    const objectKey = copyObjectKey(asset.objectKey, input.contentType);
+    const target = await this.storage.createUpload(objectKey, input.contentType);
+    await this.db
+      .update(schema.mediaAssets)
+      .set({ displayObjectKey: objectKey, displayByteSize: null })
+      .where(eq(schema.mediaAssets.id, asset.id));
+    return target;
+  }
+
+  /** The copy's size if it arrived and is what was promised; null otherwise. */
+  private async checkedCopySize(displayObjectKey: string | null): Promise<number | null> {
+    if (!displayObjectKey) return null;
+    const stored = await this.storage.stat(displayObjectKey);
+    const type = stored?.contentType?.split(';')[0]?.trim() ?? '';
+    const expected = Object.entries(COPY_TYPES).find(([, ext]) => displayObjectKey.endsWith(`.${ext}`))?.[0];
+    if (!stored || stored.byteSize > MAX_COPY_BYTES || type !== expected) return null;
+    return stored.byteSize;
+  }
+
   async addProductImage(context: ServiceContext, raw: Record<string, unknown>): Promise<string> {
     requirePermission(context, 'product:write');
     const input = parseInput(attachSchema, raw);
@@ -96,6 +153,8 @@ export class MediaService {
       );
     }
 
+    const copySize = await this.checkedCopySize(asset.displayObjectKey);
+
     return this.db.transaction(async (tx) => {
       const [existing] = await tx
         .select({ id: schema.productImages.id })
@@ -105,7 +164,11 @@ export class MediaService {
         throw new AppError('CONFLICT', 'This image is already attached.', 'IMAGE_ALREADY_ATTACHED');
       await tx
         .update(schema.mediaAssets)
-        .set({ byteSize: stored.byteSize })
+        .set({
+          byteSize: stored.byteSize,
+          displayObjectKey: copySize === null ? null : asset.displayObjectKey,
+          displayByteSize: copySize,
+        })
         .where(eq(schema.mediaAssets.id, asset.id));
       const [next] = await tx
         .select({ order: sql<number>`coalesce(max(${schema.productImages.sortOrder}) + 1, 0)::int` })

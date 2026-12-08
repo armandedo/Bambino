@@ -16,6 +16,10 @@ const config: NextConfig = {
   output: 'standalone',
   outputFileTracingRoot: resolve(process.cwd(), '../..'),
   reactStrictMode: true,
+  // The worker's bare address (/) has no page because of the basePath; send people to the dashboard.
+  async redirects() {
+    return [{ source: '/', destination: '/admin', basePath: false, permanent: false }];
+  },
   async headers() {
     return [
       {

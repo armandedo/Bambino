@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
+import { loadShopIndex } from '@/lib/shop-index-server';
+import { siteDefaults } from '@/lib/shop-seo';
+import { SITE_URL } from '@/lib/site-url';
 import './globals.css';
 
 // Self-hosted (Space Grotesk, SIL Open Font License 1.1): the build never downloads a font, and the visitor's
@@ -14,16 +17,21 @@ const spaceGrotesk = localFont({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: { default: 'Bambino: babywear that grows with your baby', template: '%s · Bambino' },
-  description:
-    'A babywear subscription for families in Rwanda: the right size delivered, swapped when your baby grows, and reused.',
-  // Preview build: keep it out of search engines until launch.
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const defaults = siteDefaults(await loadShopIndex());
+  return {
+    // Relative canonical and social-card addresses resolve against the site's public address.
+    metadataBase: new URL(SITE_URL),
+    title: { default: defaults.title, template: '%s | Bambino' },
+    description: defaults.description,
+    // One switch with robots.txt: nothing is indexed until SITE_INDEXING=true (set it with the real domain).
+    robots:
+      process.env.SITE_INDEXING === 'true' ? { index: true, follow: true } : { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = {
-  themeColor: '#16213A',
+  themeColor: '#ffffff',
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

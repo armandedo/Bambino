@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { contentSecurityPolicy, createNonce } from './lib/security-headers';
+import { legacyShopRedirect } from './lib/shop-url';
 
 /**
  * Sets a Content-Security-Policy with a fresh nonce on every page. Next reads the nonce from the request's CSP
@@ -7,6 +8,13 @@ import { contentSecurityPolicy, createNonce } from './lib/security-headers';
  * Pages must render per request for that (see the root layout).
  */
 export function proxy(request: NextRequest) {
+  // One address per page: lowercase, and old shop links (/shop?category=dresses) moved to their clean path.
+  const { pathname, search, searchParams } = request.nextUrl;
+  const lower = pathname.toLowerCase();
+  const moved =
+    legacyShopRedirect(lower, searchParams) ?? (lower === pathname ? undefined : `${lower}${search}`);
+  if (moved) return NextResponse.redirect(new URL(moved, request.url), 301);
+
   const csp = contentSecurityPolicy({
     nonce: createNonce(),
     isDev: process.env.NODE_ENV === 'development',

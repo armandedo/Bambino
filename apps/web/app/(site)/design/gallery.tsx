@@ -209,7 +209,7 @@ export function Gallery() {
           >
             {loading ? 'Waiting for phone approval' : 'Pay with mobile money'}
           </Button>
-          <NextLink href="/shop" className={buttonClasses({ variant: 'outline' })}>
+          <NextLink href="/" className={buttonClasses({ variant: 'outline' })}>
             A link styled as a button
           </NextLink>
         </div>
