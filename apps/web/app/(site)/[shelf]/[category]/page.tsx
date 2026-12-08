@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
 import { resolveShelf } from '@/components/storefront/shelf';
 import { type ShopSearchParams, ShopView } from '@/components/storefront/shop-view';
+import { breadcrumbJsonLd } from '@/lib/structured-data';
 
 type Params = Promise<{ shelf: string; category: string }>;
 
@@ -19,5 +21,10 @@ export default async function AgeCategoryPage({
 }) {
   const { shelf, category } = await params;
   const resolved = await resolveShelf(`/${shelf}/${category}`);
-  return <ShopView searchParams={searchParams} shelf={resolved.shelf} />;
+  return (
+    <>
+      <JsonLd data={breadcrumbJsonLd(resolved.crumbs)} />
+      <ShopView searchParams={searchParams} shelf={resolved.shelf} />
+    </>
+  );
 }

@@ -5,6 +5,7 @@ import NextLink from 'next/link';
 import { notFound } from 'next/navigation';
 import { Fragment } from 'react';
 import { AddToCart } from '@/components/add-to-cart';
+import { JsonLd } from '@/components/json-ld';
 import { ProductCard } from '@/components/product-card';
 import { ProductChoiceProvider } from '@/components/storefront/product-choice';
 import { ProductGallery } from '@/components/storefront/product-gallery';
@@ -12,6 +13,7 @@ import { PRODUCT_GRID } from '@/components/storefront/shop-view';
 import { load } from '@/lib/api';
 import { productShopAge } from '@/lib/shop-ages';
 import { productMetadata } from '@/lib/shop-seo';
+import { breadcrumbJsonLd, productJsonLd } from '@/lib/structured-data';
 import { shopPath } from '@/lib/shop-url';
 
 type Params = Promise<{ slug: string }>;
@@ -68,6 +70,15 @@ export default async function ProductPage({ params }: { params: Params }) {
 
   return (
     <div className="retail-container flex flex-col gap-4 pt-3 pb-10 md:pt-4">
+      <JsonLd
+        data={[
+          productJsonLd(product),
+          breadcrumbJsonLd([
+            ...crumbs.map((crumb) => ({ name: crumb.label, path: crumb.href })),
+            { name: product.name, path: `/products/${product.slug}` },
+          ]),
+        ]}
+      />
       <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted">
         <ol className="flex flex-wrap items-center gap-x-2">
           {crumbs.map((crumb) => (
