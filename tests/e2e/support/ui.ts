@@ -2,6 +2,15 @@ import { type Page, expect } from '@playwright/test';
 import { TEST_PASSWORD, testEmail } from './api';
 
 /** Registers through the website's form and returns the email used. */
+/**
+ * Waits until the form has sent the customer on to exactly `next`. A pattern match is not enough: "/" would match
+ * the form's own address and the test would carry on before the session exists.
+ */
+async function landedOn(page: Page, next: string) {
+  const target = new URL(next, 'http://bambino.test');
+  await page.waitForURL((url) => url.pathname === target.pathname, { timeout: 60_000 });
+}
+
 export async function registerThroughUi(page: Page, label: string, next = '/fit'): Promise<string> {
   const email = testEmail(label);
   await page.goto(`/register?next=${encodeURIComponent(next)}`);
@@ -15,7 +24,7 @@ export async function registerThroughUi(page: Page, label: string, next = '/fit'
   await page.getByLabel(/may store my baby’s age and measurements/).check();
   await page.getByRole('button', { name: 'Create account' }).click();
   // Generous: a dev server compiles each page on its first visit.
-  await expect(page).toHaveURL(new RegExp(next.replace(/[/?]/g, '\\$&')), { timeout: 60_000 });
+  await landedOn(page, next);
   return email;
 }
 
@@ -26,7 +35,7 @@ export async function signInThroughUi(page: Page, email: string, password: strin
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(new RegExp(next.replace(/[/?]/g, '\\$&')), { timeout: 60_000 });
+  await landedOn(page, next);
 }
 
 /** Fills the Rwandan address form shown when the customer has no saved address. */
