@@ -49,13 +49,28 @@ function ageWords(age: ShopAge) {
   return AGE_WORDS[age.slug] ?? { page: `${age.label} Clothes`, prefix: age.label };
 }
 
-/** The first title that fits in a search result with the brand after it. */
-function fitTitle(...candidates: string[]): string {
-  return candidates.find((title) => (title + BRAND_SUFFIX).length <= TITLE_MAX) ?? candidates.at(-1) ?? '';
+/** Cuts a text to at most `max` characters, at a word where it can, ending with an ellipsis. */
+function cut(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const head = text.slice(0, max - 1);
+  const space = head.lastIndexOf(' ');
+  return `${(space > max / 2 ? head.slice(0, space) : head).replace(/[\s,;:&|–-]+$/, '')}…`;
 }
 
+/**
+ * The first title that fits in a search result with the brand after it. If none does (a very long product or
+ * category name from the catalogue), the last is cut, so no title is ever over the limit.
+ */
+function fitTitle(...candidates: string[]): string {
+  const fits = candidates.find((title) => (title + BRAND_SUFFIX).length <= TITLE_MAX);
+  return fits ?? cut(candidates.at(-1) ?? '', TITLE_MAX - BRAND_SUFFIX.length);
+}
+
+/** The first description that fits; failing that the last, cut to fit. */
 function fitDescription(...candidates: string[]): string {
-  return candidates.find((text) => text.length <= DESCRIPTION_MAX) ?? candidates.at(-1) ?? '';
+  return (
+    candidates.find((text) => text.length <= DESCRIPTION_MAX) ?? cut(candidates.at(-1) ?? '', DESCRIPTION_MAX)
+  );
 }
 
 /** The categories with most products on a shelf, in lower case, for "trousers, sleepwear, accessories and more". */
@@ -88,9 +103,10 @@ export function siteDefaults(index: ShopIndex | undefined): { title: string; des
   const span = shopSpan(index);
   if (!span) return { title: 'Bambino | Clothes in Kigali', description: `Bambino, Kigali. ${CLOSING}` };
   const audience = spanAudience(span);
+  // The default title is shown as it is, without " | Bambino" after it.
   return {
-    title: `Bambino | ${audience} Clothes in Kigali`,
-    description: `${audience} clothes for ages ${spanProse(span)} at Bambino. ${CLOSING}`,
+    title: cut(`Bambino | ${audience} Clothes in Kigali`, TITLE_MAX),
+    description: fitDescription(`${audience} clothes for ages ${spanProse(span)} at Bambino. ${CLOSING}`),
   };
 }
 
@@ -144,7 +160,7 @@ export function shelfMetadata(
   }
 
   const words = categoryWords(category as Category);
-  if (!span) return { ...meta, title: (category as Category).name };
+  if (!span) return { ...meta, title: fitTitle((category as Category).name) };
   const range = spanTitle(span);
   const who = age ? ageWords(age).prefix : spanAudience(span);
   const title = age
@@ -188,10 +204,14 @@ export function productMetadata(product: {
   const span = ageSpan(product.variants.map((variant) => variant.size.code));
   const delivery = ' Delivery in Kigali.';
   const description = product.description?.trim()
-    ? `${opening(product.description, DESCRIPTION_MAX - delivery.length)}${delivery}`
-    : `${product.name}${span ? ` for ages ${spanProse(span)}` : ''} at Bambino. ${CLOSING}`;
+    ? fitDescription(`${opening(product.description, DESCRIPTION_MAX - delivery.length)}${delivery}`)
+    : fitDescription(
+        `${product.name}${span ? ` for ages ${spanProse(span)}` : ''} at Bambino. ${CLOSING}`,
+        `${product.name} at Bambino. ${CLOSING}`,
+        product.name,
+      );
   return {
-    title: span ? fitTitle(`${product.name}, ${spanTitle(span)}`, product.name) : product.name,
+    title: span ? fitTitle(`${product.name}, ${spanTitle(span)}`, product.name) : fitTitle(product.name),
     description,
     alternates: { canonical: `/products/${product.slug}` },
   };
@@ -213,6 +233,8 @@ export function fitMetadata(index: ShopIndex | undefined): Metadata {
   return {
     ...base,
     title: fitTitle(`${audience} Size Guide, ${spanTitle(span)}`, `${audience} Size Guide`),
-    description: `Answer a few questions about your ${who} and get a size recommendation. Bambino stocks sizes for ages ${spanProse(span)}.`,
+    description: fitDescription(
+      `Answer a few questions about your ${who} and get a size recommendation. Bambino stocks sizes for ages ${spanProse(span)}.`,
+    ),
   };
 }
