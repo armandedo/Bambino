@@ -20,7 +20,7 @@ export async function registerThroughUi(page: Page, label: string, next = '/fit'
 }
 
 /** Signs an existing customer in through the website's form. */
-export async function signInThroughUi(page: Page, email: string, password: string, next = '/shop') {
+export async function signInThroughUi(page: Page, email: string, password: string, next = '/') {
   await page.goto(`/login?next=${encodeURIComponent(next)}`);
   await page.waitForLoadState('networkidle');
   await page.getByLabel('Email').fill(email);

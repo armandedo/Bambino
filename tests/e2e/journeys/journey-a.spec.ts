@@ -8,7 +8,7 @@ test('journey A: choose a size, update the bag, select delivery and pay with a t
 }) => {
   test.setTimeout(420_000);
   await guardTestPayments(page);
-  await registerThroughUi(page, 'shopping', '/shop');
+  await registerThroughUi(page, 'shopping', '/');
   const { product, variant } = await addShoppingItem(page);
   await page.goto('/cart', { waitUntil: 'domcontentloaded' });
   const quantity = page.getByRole('group', { name: `Quantity of ${product.name}` });

@@ -1,19 +1,28 @@
-import { ProductsQuery } from '@bambino/api-client';
+import { CatalogueFiltersQuery, ProductsQuery } from '@bambino/api-client';
 import type { MetadataRoute } from 'next';
 import { load } from '@/lib/api';
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+import { SHOP_AGES } from '@/lib/shop-ages';
+import { shopPath } from '@/lib/shop-url';
+import { absoluteUrl } from '@/lib/site-url';
 
 export const revalidate = 3600;
 
-/** Public pages and every active product. If the API is down, the static pages are still listed. */
+/**
+ * Public pages, the shop's age and category shelves and every active product, on the site's public address. If
+ * the API is down, the static pages and the ages are still listed.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ['/', '/shop', '/fit', '/help', '/delivery-returns', '/privacy', '/terms'].map((path) => ({
-    url: `${SITE_URL}${path}`,
-  }));
-  const products = await load(ProductsQuery, { first: 100, filter: { oneTimeEligible: true } });
-  const productPages = products.ok
-    ? products.data.products.edges.map(({ node }) => ({ url: `${SITE_URL}/shop/${node.slug}` }))
+  const pages = ['/', '/fit', '/help', '/delivery-returns', '/privacy', '/terms'];
+  const ages = SHOP_AGES.map((age) => shopPath({ age: age.slug }));
+  const [filters, products] = await Promise.all([
+    load(CatalogueFiltersQuery),
+    load(ProductsQuery, { first: 100, filter: { oneTimeEligible: true } }),
+  ]);
+  const categories = filters.ok
+    ? filters.data.categories.map((item) => shopPath({ category: item.slug }))
     : [];
-  return [...pages, ...productPages];
+  const productPages = products.ok
+    ? products.data.products.edges.map(({ node }) => `/products/${node.slug}`)
+    : [];
+  return [...pages, ...ages, ...categories, ...productPages].map((path) => ({ url: absoluteUrl(path) }));
 }

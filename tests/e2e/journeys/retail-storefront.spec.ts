@@ -59,15 +59,15 @@ test('favourites persist, a visitor has an empty bag, and search and age tabs na
   await page.keyboard.press('Home');
   await expect(ages.first()).toBeFocused();
   await ages.nth(1).click();
-  await expect(page).toHaveURL(/\/shop\?age=newborn$/);
+  await expect(page).toHaveURL(/\/newborn$/);
   await expect(ages.nth(1)).toHaveAttribute('aria-current', 'page');
   await expectNoHorizontalScroll(page);
 
   const search = page.getByRole('search', { name: 'Search catalogue' });
   await search.getByRole('searchbox').fill('romper');
   await search.getByRole('button', { name: 'Search products' }).click();
-  await expect(page).toHaveURL(/\/shop\?.*q=romper/);
-  expect(new URL(page.url()).searchParams.get('age')).toBe('newborn');
+  await expect(page).toHaveURL(/\/newborn\?.*q=romper/);
+  expect(new URL(page.url()).pathname).toBe('/newborn');
 });
 
 /** Controlled responses exercise the existing client contracts without orders or payment calls. */
@@ -202,7 +202,7 @@ test('retail size selection, bag drawer, cart updates and delivery quoting keep 
     } else throw new Error(`Unexpected request in read-only checkout UI test: ${operation}`);
     await route.fulfill({ json: { data }, headers: cors });
   });
-  await page.goto(`/shop/${product.slug}`);
+  await page.goto(`/products/${product.slug}`);
   await page.locator('[data-storefront-ready="true"]').waitFor();
   // Use the controls in the page itself: while the page streams in, a hidden copy can exist beside them.
   const form = page.getByRole('main');

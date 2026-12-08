@@ -11,6 +11,7 @@ import {
   DEFAULT_SORT,
   SHOP_PAGE_SIZE,
   SHOP_SORTS,
+  type ShopShelf,
   type ShopState,
   readShopState,
   shopHref,
@@ -41,11 +42,18 @@ function Removable({ href, label, children }: { href: string; label: string; chi
 }
 
 /**
- * The shop: age tabs, category tabs, filters, sorting and the product grid. It is the home page and /shop.
- * Everything a shopper chooses is read from the address, so results can be shared and survive a refresh.
+ * The shop: age tabs, category tabs, filters, sorting and the product grid, for the home page and every shelf
+ * (/baby, /sleepwear, /baby/sleepwear). The shelf comes from the path, everything else from the query, so results
+ * can be shared and survive a refresh.
  */
-export async function ShopView({ searchParams }: { searchParams: ShopSearchParams }) {
-  const raw = readShopState(await searchParams);
+export async function ShopView({
+  searchParams,
+  shelf,
+}: {
+  searchParams: ShopSearchParams;
+  shelf: ShopShelf;
+}) {
+  const raw: ShopState = { ...readShopState(await searchParams), age: shelf.age, category: shelf.category };
   const age = shopAgeBySlug(raw.age);
   const filters = await load(CatalogueFiltersQuery);
   const categories = filters.ok ? filters.data.categories : [];
@@ -84,7 +92,9 @@ export async function ShopView({ searchParams }: { searchParams: ShopSearchParam
 
   const title = state.q
     ? `Results for “${state.q}”`
-    : (category?.name ?? (age ? `${age.label} clothes` : 'All clothes'));
+    : category && age
+      ? `${age.label} ${category.name.toLowerCase()}`
+      : (category?.name ?? (age ? `${age.label} clothes` : 'All clothes'));
   const narrowed = Boolean(state.q || state.size || state.min || state.max || state.stock);
   const total = products.ok ? products.data.products.totalCount : 0;
   const items = products.ok ? products.data.products.edges : [];
@@ -185,7 +195,7 @@ export async function ShopView({ searchParams }: { searchParams: ShopSearchParam
           }
           action={
             <NextLink
-              href={narrowed ? shopHref({ age: state.age, category: state.category }) : '/shop'}
+              href={narrowed ? shopHref({ age: state.age, category: state.category }) : '/'}
               className={buttonClasses({ variant: 'outline' })}
             >
               {narrowed ? 'Clear filters' : 'See all clothes'}

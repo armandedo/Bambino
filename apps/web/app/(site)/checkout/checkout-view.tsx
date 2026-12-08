@@ -108,7 +108,7 @@ function Checkout({ viewer }: { viewer: Viewer }) {
           tone="info"
           title="Your bag is empty"
           action={
-            <NextLink href="/shop" className={buttonClasses({ size: 'sm' })}>
+            <NextLink href="/" className={buttonClasses({ size: 'sm' })}>
               Go to the shop
             </NextLink>
           }

@@ -85,7 +85,7 @@ export default function DashboardPage() {
       <PageTitle
         title={`Hello${viewer?.firstName ? `, ${viewer.firstName}` : ''}`}
         action={
-          <NextLink href="/shop" className={buttonClasses({ size: 'sm' })}>
+          <NextLink href="/" className={buttonClasses({ size: 'sm' })}>
             Keep shopping
           </NextLink>
         }

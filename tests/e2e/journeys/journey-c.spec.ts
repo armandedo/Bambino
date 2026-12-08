@@ -5,7 +5,7 @@ import { payWithApprovingTestWallet, registerThroughUi } from '../support/ui';
 test('journey C: a declined test payment can be retried on the same shopping order', async ({ page }) => {
   test.setTimeout(300_000);
   await guardTestPayments(page);
-  await registerThroughUi(page, 'retry', '/shop');
+  await registerThroughUi(page, 'retry', '/');
   await addShoppingItem(page);
   await page.goto('/cart', { waitUntil: 'domcontentloaded' });
   await chooseDeliveryAndPlaceOrder(page);

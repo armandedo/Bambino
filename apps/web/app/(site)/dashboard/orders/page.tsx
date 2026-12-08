@@ -26,7 +26,7 @@ export default function OrdersPage() {
               title="No orders yet"
               description="When you place an order, it appears here."
               action={
-                <NextLink href="/shop" className={buttonClasses()}>
+                <NextLink href="/" className={buttonClasses()}>
                   Go to the shop
                 </NextLink>
               }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { FitWizard } from '@/components/sizing/fit-wizard';
 
 export const metadata: Metadata = {
+  alternates: { canonical: '/fit' },
   title: 'Find a size',
   description:
     'Answer a few questions about your child and get a size recommendation with the reasons behind it.',

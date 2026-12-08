@@ -4,7 +4,7 @@ import { trackRequests } from '../support/settle';
 
 const PUBLIC_PAGES = [
   '/',
-  '/shop',
+  '/baby',
   '/about',
   '/fit',
   '/how-it-works',

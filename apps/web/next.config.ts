@@ -37,26 +37,30 @@ const config: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: staticSecurityHeaders(process.env.NODE_ENV === 'production') }];
   },
-  // Earlier addresses keep working (emails, bookmarks, the tests) after the move to the spec's route names.
+  // Earlier addresses keep working (emails, bookmarks, shared links) after each move, with a 301 so search engines
+  // move their ranking to the new address. /shop with its ?age= and ?category= is redirected in proxy.ts, because
+  // its new path depends on the query.
   async redirects() {
-    return [
-      { source: '/subscriptions', destination: '/shop', permanent: true },
-      { source: '/plans', destination: '/shop', permanent: true },
-      { source: '/dashboard/subscription/:path*', destination: '/shop', permanent: true },
-      { source: '/dashboard/wardrobe', destination: '/dashboard/orders', permanent: true },
-      { source: '/dashboard/exchange', destination: '/delivery-returns', permanent: true },
-      { source: '/exchange', destination: '/delivery-returns', permanent: true },
-      { source: '/how-it-works', destination: '/delivery-returns', permanent: true },
-      { source: '/about', destination: '/shop', permanent: true },
-      { source: '/sustainability', destination: '/shop', permanent: true },
-      { source: '/size-finder', destination: '/fit', permanent: true },
-      { source: '/account/settings', destination: '/account', permanent: true },
-      { source: '/account/baby', destination: '/dashboard/baby', permanent: true },
-      { source: '/account/exchanges', destination: '/delivery-returns', permanent: true },
-      { source: '/account/orders/:path*', destination: '/dashboard/orders/:path*', permanent: true },
-      { source: '/account/subscription/:path*', destination: '/shop', permanent: true },
-      { source: '/product/:slug', destination: '/shop/:slug', permanent: true },
+    const moved = [
+      { source: '/subscriptions', destination: '/' },
+      { source: '/plans', destination: '/' },
+      { source: '/dashboard/subscription/:path*', destination: '/' },
+      { source: '/dashboard/wardrobe', destination: '/dashboard/orders' },
+      { source: '/dashboard/exchange', destination: '/delivery-returns' },
+      { source: '/exchange', destination: '/delivery-returns' },
+      { source: '/how-it-works', destination: '/delivery-returns' },
+      { source: '/about', destination: '/' },
+      { source: '/sustainability', destination: '/' },
+      { source: '/size-finder', destination: '/fit' },
+      { source: '/account/settings', destination: '/account' },
+      { source: '/account/baby', destination: '/dashboard/baby' },
+      { source: '/account/exchanges', destination: '/delivery-returns' },
+      { source: '/account/orders/:path*', destination: '/dashboard/orders/:path*' },
+      { source: '/account/subscription/:path*', destination: '/' },
+      { source: '/product/:slug', destination: '/products/:slug' },
+      { source: '/shop/:slug', destination: '/products/:slug' },
     ];
+    return moved.map((redirect) => ({ ...redirect, statusCode: 301 as const }));
   },
   reactStrictMode: true,
 };

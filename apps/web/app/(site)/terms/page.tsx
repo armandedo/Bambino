@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import NextLink from 'next/link';
 import { INFO_LINK, InfoPage } from '@/components/info-page';
 
-export const metadata: Metadata = { title: 'Terms' };
+export const metadata: Metadata = { title: 'Terms', alternates: { canonical: '/terms' } };
 
 /**
  * A plain summary of how buying works, limited to what the shop actually does. The full terms of service have

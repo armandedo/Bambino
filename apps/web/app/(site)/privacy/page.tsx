@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import NextLink from 'next/link';
 import { INFO_LINK, InfoPage } from '@/components/info-page';
 
-export const metadata: Metadata = { title: 'Privacy' };
+export const metadata: Metadata = { title: 'Privacy', alternates: { canonical: '/privacy' } };
 
 const SETTINGS = (
   <NextLink href="/account" className={INFO_LINK}>

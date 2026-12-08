@@ -27,13 +27,13 @@ describe('ordering on WhatsApp', () => {
     expect(text).toContain('(ref ROM-03)');
     expect(text).toContain('2. Knit cardigan');
     expect(text).toMatch(/Subtotal: .*23,500/);
-    expect(text).not.toContain('/shop/');
+    expect(text).not.toContain('/products/');
   });
 
   it('links each product when the site address is known', () => {
     const text = whatsAppOrderMessage(bag, 'https://bambino.rw/');
-    expect(text).toContain('https://bambino.rw/shop/cotton-romper');
-    expect(text).not.toContain('rw//shop');
+    expect(text).toContain('https://bambino.rw/products/cotton-romper');
+    expect(text).not.toContain('rw//products');
   });
 
   it('opens a chat with the shop number with the message filled in', () => {

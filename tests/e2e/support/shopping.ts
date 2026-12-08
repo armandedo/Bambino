@@ -45,7 +45,7 @@ export async function addShoppingItem(page: Page) {
   const product = inStock.find((p) => new Set(p.variants.map((v) => v.color)).size > 1) ?? inStock[0];
   const variant = product?.variants.find((v) => v.inStock);
   if (!product || !variant) throw new Error('No purchasable test stock');
-  await page.goto(`/shop/${product.slug}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`/products/${product.slug}`, { waitUntil: 'domcontentloaded' });
   // A choice made before the page is interactive is lost when it becomes so: wait, as the size picker needs script.
   await page.locator('[data-storefront-ready="true"]').waitFor();
   // The product page streams in: until that settles, a hidden copy of its controls can exist next to the real

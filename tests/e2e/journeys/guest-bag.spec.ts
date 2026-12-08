@@ -38,7 +38,7 @@ const storedBag = (page: Page) =>
 async function addFromProductPage(page: Page, product: CatalogueProduct) {
   const variant = product.variants.find((v) => v.inStock);
   if (!variant) throw new Error('no stock');
-  await page.goto(`/shop/${product.slug}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`/products/${product.slug}`, { waitUntil: 'domcontentloaded' });
   await page.locator('[data-storefront-ready="true"]').waitFor();
   const form = page.getByRole('main');
   await expect(form.getByRole('link', { name: 'Sign in to buy' })).toHaveCount(0);
@@ -129,7 +129,7 @@ test('a visitor fills, changes and keeps a bag without signing in @mobile', asyn
   await page.reload();
   await expect(main.getByText('Subtotal (1 item)', { exact: true })).toBeVisible();
   await expect(main.getByText(first.name).first()).toBeVisible();
-  await page.goto('/shop');
+  await page.goto('/');
   await expect(page.getByRole('link', { name: 'Bag, 1 item', exact: true })).toBeVisible();
   expect((await storedBag(page))?.items).toEqual([{ variantId: variant.id, quantity: 1 }]);
 

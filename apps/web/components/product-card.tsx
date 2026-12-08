@@ -21,7 +21,7 @@ export function ProductCard({ product, priority = false }: { product: ProductCar
   const inStock = product.variants.filter((variant) => variant.inStock);
   const single = product.variants.length === 1 ? inStock[0] : undefined;
   const prices = new Set(product.variants.map((variant) => variant.price.amount));
-  const href = `/shop/${product.slug}`;
+  const href = `/products/${product.slug}`;
   const image = product.images[0];
 
   return (

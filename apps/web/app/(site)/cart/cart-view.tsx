@@ -42,7 +42,7 @@ function CartContents() {
           title="Your bag is empty"
           description="Clothes you add wait here until you check out."
           action={
-            <NextLink href="/shop" className={buttonClasses()}>
+            <NextLink href="/" className={buttonClasses()}>
               Keep shopping
             </NextLink>
           }
@@ -67,7 +67,7 @@ function CartContents() {
           {data.items.map((item) => (
             <li key={item.id} className="flex gap-3 py-4">
               <NextLink
-                href={`/shop/${item.product.slug}`}
+                href={`/products/${item.product.slug}`}
                 tabIndex={-1}
                 aria-hidden="true"
                 className="block size-24 shrink-0 overflow-hidden rounded-md border border-border"
@@ -77,7 +77,7 @@ function CartContents() {
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div className="flex items-start justify-between gap-3">
                   <NextLink
-                    href={`/shop/${item.product.slug}`}
+                    href={`/products/${item.product.slug}`}
                     className="rounded-sm text-[15px] leading-snug font-medium hover:underline"
                   >
                     {item.product.name}
@@ -151,7 +151,7 @@ function CartContents() {
           <p className="text-sm text-foreground-muted">{WHATSAPP_ORDER_NOTE}</p>
           <WhatsAppOrderButton bag={data} />
           <NextLink
-            href="/shop"
+            href="/"
             className="self-center rounded-md py-1 text-sm font-medium underline underline-offset-4"
           >
             Keep shopping

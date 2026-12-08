@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import NextLink from 'next/link';
 import { INFO_LINK, InfoPage } from '@/components/info-page';
 
-export const metadata: Metadata = { title: 'Delivery and returns' };
+export const metadata: Metadata = {
+  title: 'Delivery and returns',
+  alternates: { canonical: '/delivery-returns' },
+};
 
 const ORDERS = (
   <NextLink href="/dashboard/orders" className={INFO_LINK}>

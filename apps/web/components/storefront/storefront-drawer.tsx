@@ -40,7 +40,7 @@ function CartContent() {
         <BagNotices className="flex w-full flex-col gap-3" />
         <p className={EMPTY_TITLE}>Your bag is empty</p>
         <p className="text-foreground-muted">Clothes you add wait here until you check out.</p>
-        <NextLink href="/shop" onClick={close} className={buttonClasses({ className: 'mt-2' })}>
+        <NextLink href="/" onClick={close} className={buttonClasses({ className: 'mt-2' })}>
           Keep shopping
         </NextLink>
       </div>
@@ -54,7 +54,7 @@ function CartContent() {
           <li key={item.id} className="flex gap-3 py-4">
             <NextLink
               onClick={close}
-              href={`/shop/${item.product.slug}`}
+              href={`/products/${item.product.slug}`}
               tabIndex={-1}
               aria-hidden="true"
               className={THUMB}
@@ -64,7 +64,7 @@ function CartContent() {
             <div className="flex min-w-0 flex-1 flex-col gap-0.5">
               <NextLink
                 onClick={close}
-                href={`/shop/${item.product.slug}`}
+                href={`/products/${item.product.slug}`}
                 className="rounded-sm text-[15px] leading-snug font-medium"
               >
                 {item.product.name}
@@ -107,7 +107,7 @@ function SavedContent() {
         <p className="text-foreground-muted">
           Tap the heart on anything you like and it stays here, on this device.
         </p>
-        <NextLink href="/shop" onClick={close} className={buttonClasses({ className: 'mt-2' })}>
+        <NextLink href="/" onClick={close} className={buttonClasses({ className: 'mt-2' })}>
           Keep shopping
         </NextLink>
       </div>
@@ -119,7 +119,7 @@ function SavedContent() {
           <li key={item.id} className="flex gap-3 py-4">
             <NextLink
               onClick={close}
-              href={`/shop/${item.slug}`}
+              href={`/products/${item.slug}`}
               tabIndex={-1}
               aria-hidden="true"
               className={THUMB}
@@ -129,7 +129,7 @@ function SavedContent() {
             <div className="flex min-w-0 flex-1 flex-col items-start gap-0.5">
               <NextLink
                 onClick={close}
-                href={`/shop/${item.slug}`}
+                href={`/products/${item.slug}`}
                 className="rounded-sm text-[15px] leading-snug font-medium"
               >
                 {item.name}
@@ -165,7 +165,7 @@ function OptionsContent() {
           <p className="leading-snug font-medium">{options.name}</p>
           {options.priceFrom ? <MoneyText value={options.priceFrom} className="font-semibold" /> : null}
           <NextLink
-            href={`/shop/${options.slug}`}
+            href={`/products/${options.slug}`}
             onClick={() => openPanel(null)}
             className="mt-auto rounded-sm text-sm font-medium underline underline-offset-4"
           >

@@ -3,6 +3,7 @@ import { MoneyText } from '@bambino/ui';
 import type { Metadata } from 'next';
 import NextLink from 'next/link';
 import { notFound } from 'next/navigation';
+import { Fragment } from 'react';
 import { AddToCart } from '@/components/add-to-cart';
 import { ApiErrorState } from '@/components/api-error';
 import { ProductCard } from '@/components/product-card';
@@ -10,6 +11,8 @@ import { ProductChoiceProvider } from '@/components/storefront/product-choice';
 import { ProductGallery } from '@/components/storefront/product-gallery';
 import { PRODUCT_GRID } from '@/components/storefront/shop-view';
 import { load } from '@/lib/api';
+import { productShopAge } from '@/lib/shop-ages';
+import { shopPath } from '@/lib/shop-url';
 
 type Params = Promise<{ slug: string }>;
 
@@ -19,7 +22,10 @@ const MORE_COUNT = 5;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const result = await load(ProductQuery, { slug });
-  return { title: result.ok && result.data.product ? result.data.product.name : 'Product' };
+  const product = result.ok ? result.data.product : null;
+  if (!product) return { title: 'Product' };
+  // One address per product, whatever shelf it was reached from.
+  return { title: product.name, alternates: { canonical: `/products/${product.slug}` } };
 }
 
 export default async function ProductPage({ params }: { params: Params }) {
@@ -53,24 +59,31 @@ export default async function ProductPage({ params }: { params: Params }) {
     { label: 'Sustainability', value: product.sustainabilityInfo },
   ].filter((row): row is { label: string; value: string } => Boolean(row.value?.trim()));
   const prices = new Set(product.variants.map((variant) => variant.price.amount));
-  const categoryHref = `/shop?category=${encodeURIComponent(product.category.slug)}`;
+  // The breadcrumb follows the shop paths: Home > Baby > Sleepwear > product.
+  const age = productShopAge(product.variants.map((variant) => variant.size.code));
+  const shelfHref = shopPath({ age: age?.slug, category: product.category.slug });
+  const crumbs = [
+    { href: '/', label: 'Home' },
+    ...(age ? [{ href: shopPath({ age: age.slug }), label: age.label }] : []),
+    { href: shelfHref, label: product.category.name },
+  ];
+  // "More in" lists the whole category, not one age of it.
+  const categoryHref = shopPath({ category: product.category.slug });
 
   return (
     <div className="retail-container flex flex-col gap-4 pt-3 pb-10 md:pt-4">
       <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted">
         <ol className="flex flex-wrap items-center gap-x-2">
-          <li>
-            <NextLink href="/shop" className={CRUMB}>
-              Shop
-            </NextLink>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li>
-            <NextLink href={categoryHref} className={CRUMB}>
-              {product.category.name}
-            </NextLink>
-          </li>
-          <li aria-hidden="true">/</li>
+          {crumbs.map((crumb) => (
+            <Fragment key={crumb.href}>
+              <li>
+                <NextLink href={crumb.href} className={CRUMB}>
+                  {crumb.label}
+                </NextLink>
+              </li>
+              <li aria-hidden="true">/</li>
+            </Fragment>
+          ))}
           <li aria-current="page" className="text-foreground">
             {product.name}
           </li>

@@ -522,7 +522,7 @@ function ProductEditor({ id }: { id: string }) {
         ) : (
           <div className="flex flex-col gap-6">
             <Card>
-              <CardHeader title={product.name} description={`/shop/${product.slug}`} level={2} />
+              <CardHeader title={product.name} description={`/products/${product.slug}`} level={2} />
               <ProductForm key={`${product.id}-${product.isActive}`} product={product} />
             </Card>
             <Card>

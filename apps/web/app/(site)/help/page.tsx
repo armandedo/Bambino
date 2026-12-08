@@ -3,7 +3,7 @@ import NextLink from 'next/link';
 import { INFO_LINK, InfoPage } from '@/components/info-page';
 import { SupportContact } from '@/components/support-contact';
 
-export const metadata: Metadata = { title: 'Help' };
+export const metadata: Metadata = { title: 'Help', alternates: { canonical: '/help' } };
 
 const MOCK_PAYMENTS = process.env.NEXT_PUBLIC_MOCK_PAYMENTS === 'true';
 

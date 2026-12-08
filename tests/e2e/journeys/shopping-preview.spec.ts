@@ -29,15 +29,14 @@ test('shopping pages show every product with a photo or a placeholder, and worki
     for (const photo of await photos.all()) await expect(photo).toHaveCSS('object-fit', /cover|contain/);
   }
   await expectNoHorizontalScroll(page);
-  await page.goto('/shop');
+  await page.goto('/');
   const age = page.getByRole('navigation', { name: 'Age groups', exact: true }).getByRole('link').nth(1);
   await age.click();
-  await expect(page).toHaveURL(/age=.+/);
+  await expect(page).toHaveURL(/\/[a-z-]+$/);
   const categories = page.getByRole('navigation', { name: 'Categories', exact: true }).getByRole('link');
   expect(await categories.count()).toBeGreaterThan(1);
   await categories.nth(1).click();
-  await expect(page).toHaveURL(/category=.+/);
-  expect(new URL(page.url()).searchParams.get('age')).toBeTruthy();
+  await expect(page).toHaveURL(/\/[a-z-]+\/[a-z0-9-]+$/);
   await expectNoHorizontalScroll(page);
   expect(errors).toEqual([]);
 });

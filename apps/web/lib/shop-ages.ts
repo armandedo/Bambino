@@ -1,16 +1,14 @@
-import { ageGroupBySlug } from '@bambino/config';
-
 /**
  * The five ages families shop by on the storefront. Each one gathers the size codes it covers, so "Kids" finds
- * every size from 5-6Y to 12-13Y in one go. The finer age groups in @bambino/config stay as they are: the size
- * finder and older links such as /shop?age=toddler or /shop?age=age-7 still resolve through them.
+ * every size from 5-6Y to 12-13Y in one go. Each age is a shop path (/baby). The finer age groups in
+ * @bambino/config stay as they are for the size finder; older links such as /shop?age=toddler are redirected to
+ * the age that holds them (lib/shop-url.ts).
  */
 export interface ShopAge {
   slug: string;
   label: string;
   ages: string;
   sizeCodes: readonly string[];
-  /** A small cut-out garment shown in the age's door on the home page. */
 }
 
 export const SHOP_AGES: readonly ShopAge[] = [
@@ -46,19 +44,23 @@ export const SHOP_AGES: readonly ShopAge[] = [
   },
 ];
 
-export interface ShopAgeMatch {
-  slug: string;
-  label: string;
-  ages: string;
-  sizeCodes: readonly string[];
+export function shopAgeBySlug(slug: string | undefined): ShopAge | undefined {
+  return slug ? SHOP_AGES.find((age) => age.slug === slug) : undefined;
 }
 
-/** The age behind an `?age=` value: one of the five above, or a finer group from an older link. */
-export function shopAgeBySlug(slug: string | undefined): ShopAgeMatch | undefined {
-  if (!slug) return undefined;
-  const door = SHOP_AGES.find((age) => age.slug === slug);
-  if (door) return door;
-  const group = ageGroupBySlug(slug);
-  if (!group) return undefined;
-  return { slug: group.slug, label: group.label, ages: group.ages, sizeCodes: group.sizeCodes };
+/**
+ * The age a product is shelved under in its breadcrumb: the one holding most of its sizes, the younger one on a
+ * tie. Undefined when none of its sizes belongs to a shop age.
+ */
+export function productShopAge(sizeCodes: readonly string[]): ShopAge | undefined {
+  let best: ShopAge | undefined;
+  let bestCount = 0;
+  for (const age of SHOP_AGES) {
+    const count = sizeCodes.filter((code) => age.sizeCodes.includes(code)).length;
+    if (count > bestCount) {
+      best = age;
+      bestCount = count;
+    }
+  }
+  return best;
 }

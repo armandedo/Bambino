@@ -409,7 +409,7 @@ export function FitWizard() {
         <RecommendationCard recommendation={result.recommendation} babyName={result.baby.nickname} />
         <div className="flex flex-wrap gap-3">
           <NextLink
-            href={`/shop?size=${encodeURIComponent(result.recommendation.recommendedSize.code)}`}
+            href={`/?size=${encodeURIComponent(result.recommendation.recommendedSize.code)}`}
             className={buttonClasses({ size: 'lg' })}
           >
             Shop this size

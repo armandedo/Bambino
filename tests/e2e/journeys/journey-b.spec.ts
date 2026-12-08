@@ -24,7 +24,7 @@ test('journey B: a parent finds a size and shops that size', async ({ page }) =>
   await expect(page.getByText('Recommended size for Keza')).toBeVisible();
   await expect(page.getByText('Rules-based recommendation')).toBeVisible();
   await page.getByRole('link', { name: 'Shop this size', exact: true }).click();
-  await expect(page).toHaveURL(/\/shop\?size=.+/);
+  await expect(page).toHaveURL(/\/\?size=.+/);
   const size = new URL(page.url()).searchParams.get('size');
   await expect(page.getByRole('combobox', { name: 'Size', exact: true })).toHaveValue(size ?? '');
   await expectNoHorizontalScroll(page);
@@ -37,21 +37,24 @@ test('journey B: a parent finds a size and shops that size', async ({ page }) =>
 });
 
 for (const [path, target] of [
-  ['/plans', '/shop'],
-  ['/subscriptions', '/shop'],
-  ['/dashboard/subscription/new', '/shop'],
-  ['/account/subscription/old', '/shop'],
+  ['/shop', '/'],
+  ['/shop?category=dresses', '/dresses'],
+  ['/shop/some-product', '/products/some-product'],
+  ['/plans', '/'],
+  ['/subscriptions', '/'],
+  ['/dashboard/subscription/new', '/'],
+  ['/account/subscription/old', '/'],
   ['/dashboard/wardrobe', '/dashboard/orders'],
   ['/exchange', '/delivery-returns'],
   ['/dashboard/exchange', '/delivery-returns'],
   ['/account/exchanges', '/delivery-returns'],
   ['/how-it-works', '/delivery-returns'],
-  ['/sustainability', '/shop'],
-  ['/about', '/shop'],
+  ['/sustainability', '/'],
+  ['/about', '/'],
 ]) {
   test(`legacy ${path} redirects to ${target}`, async ({ request }) => {
     const response = await request.get(path ?? '/', { maxRedirects: 0 });
-    expect(response.status()).toBe(308);
+    expect(response.status()).toBe(301);
     expect(new URL(response.headers().location ?? '', response.url()).pathname).toBe(target);
   });
 }

@@ -29,7 +29,7 @@ export function whatsAppOrderMessage(bag: OrderBag, siteUrl?: string): string {
   const base = siteUrl?.replace(/\/+$/, '');
   const lines = bag.items.map((item, index) => {
     const detail = `Size ${item.variant.size.code}, ${item.variant.color}, quantity ${item.quantity}`;
-    const link = base ? `\n   ${base}/shop/${item.product.slug}` : '';
+    const link = base ? `\n   ${base}/products/${item.product.slug}` : '';
     return `${index + 1}. ${item.product.name}\n   ${detail}: ${money(item.lineTotal)} (ref ${item.variant.sku})${link}`;
   });
   return [

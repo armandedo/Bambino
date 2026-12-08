@@ -4,7 +4,14 @@ import { buttonClasses, cn } from '@bambino/ui';
 import { SlidersHorizontal } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { type ChangeEvent, type FormEvent, useId, useState, useTransition } from 'react';
-import { DEFAULT_SORT, SHOP_SORTS, type ShopState, activeFilterCount, shopHref } from '@/lib/shop-url';
+import {
+  DEFAULT_SORT,
+  SHOP_SORTS,
+  type ShopState,
+  activeFilterCount,
+  shopHref,
+  shopPath,
+} from '@/lib/shop-url';
 
 function digits(value: string | undefined): string | undefined {
   const text = value?.replace(/\D/g, '').slice(0, 9);
@@ -47,14 +54,14 @@ export function FilterBar({ state, sizes }: { state: ShopState; sizes: { code: s
     <form
       // The fields are uncontrolled. A new address (a removed chip, the back button) gives them fresh defaults.
       key={shopHref(state)}
-      action="/shop"
+      action={shopPath(state)}
       method="get"
       onSubmit={submit}
       aria-label="Filter and sort"
       aria-busy={pending}
       className="flex flex-wrap items-center gap-2"
     >
-      {(['q', 'age', 'category'] as const).map((name) =>
+      {(['q'] as const).map((name) =>
         state[name] ? <input key={name} type="hidden" name={name} value={state[name]} /> : null,
       )}
 

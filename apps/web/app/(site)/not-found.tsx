@@ -8,7 +8,7 @@ export default function NotFound() {
         title="We couldn't find that page"
         description="It may have moved, or the product is no longer available."
         action={
-          <NextLink href="/shop" className={buttonClasses()}>
+          <NextLink href="/" className={buttonClasses()}>
             Go to the shop
           </NextLink>
         }

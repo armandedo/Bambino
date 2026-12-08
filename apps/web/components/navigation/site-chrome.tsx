@@ -9,7 +9,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { type FormEvent, type ReactNode, Suspense, useId } from 'react';
 import { useBag } from '@/components/bag';
 import { useSession } from '@/lib/session';
-import { type ShopState, readShopState, shopHref } from '@/lib/shop-url';
+import { type ShopState, readShopPath, readShopState, shopHref, shopPath } from '@/lib/shop-url';
 import { Logo } from '../logo';
 import { StorefrontProvider, useStorefront } from '../storefront/storefront-context';
 import { StorefrontDrawer } from '../storefront/storefront-drawer';
@@ -56,7 +56,7 @@ function SearchField({ state }: { state: ShopState }) {
     <form
       role="search"
       aria-label="Search catalogue"
-      action="/shop"
+      action={shopPath(state)}
       method="get"
       onSubmit={submit}
       className="search-field flex h-11 w-full items-center rounded-full border border-border-strong bg-surface pr-1 pl-4"
@@ -75,7 +75,7 @@ function SearchField({ state }: { state: ShopState }) {
         placeholder="Search for clothes"
         className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground placeholder:text-foreground-muted"
       />
-      {(['age', 'category', 'size', 'min', 'max', 'stock', 'sort'] as const).map((key) =>
+      {(['size', 'min', 'max', 'stock', 'sort'] as const).map((key) =>
         state[key] ? <input key={key} type="hidden" name={key} value={state[key]} /> : null,
       )}
       <button
@@ -93,8 +93,15 @@ function SearchField({ state }: { state: ShopState }) {
 function ShopAwareSearch() {
   const pathname = usePathname();
   const params = useSearchParams();
-  const browsing = pathname === '/' || pathname === '/shop';
-  return <SearchField state={browsing ? readShopState(Object.fromEntries(params)) : {}} />;
+  const { categories } = useStorefront();
+  const shelf = readShopPath(
+    pathname,
+    categories.map((category) => category.slug),
+  );
+  const state = shelf
+    ? { ...readShopState(Object.fromEntries(params)), age: shelf.age, category: shelf.category }
+    : {};
+  return <SearchField state={state} />;
 }
 
 /** Opens the bag panel. Before the page is interactive, and without JavaScript, it is a plain link to the bag page. */
@@ -174,7 +181,7 @@ export function PreviewBanner({ preview = PREVIEW, mockPayments = MOCK_PAYMENTS 
 }
 
 const FOOTER_LINKS = [
-  { href: '/shop', label: 'Shop all' },
+  { href: '/', label: 'Shop all' },
   { href: '/fit', label: 'Find a size' },
   { href: '/dashboard/orders', label: 'Your orders' },
   { href: '/help', label: 'Help' },
