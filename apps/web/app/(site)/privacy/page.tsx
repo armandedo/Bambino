@@ -3,7 +3,11 @@ import type { Metadata } from 'next';
 import NextLink from 'next/link';
 import { INFO_LINK, InfoPage } from '@/components/info-page';
 
-export const metadata: Metadata = { title: 'Privacy', alternates: { canonical: '/privacy' } };
+export const metadata: Metadata = {
+  title: 'Privacy',
+  description: 'How Bambino collects, uses and protects your personal information.',
+  alternates: { canonical: '/privacy' },
+};
 
 const SETTINGS = (
   <NextLink href="/account" className={INFO_LINK}>

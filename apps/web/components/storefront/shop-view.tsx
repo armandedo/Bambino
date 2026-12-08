@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import { ProductCard } from '@/components/product-card';
 import { load } from '@/lib/api';
 import { SHOP_AGES, shopAgeBySlug } from '@/lib/shop-ages';
+import { shelfStock } from '@/lib/shop-index';
+import { loadShopIndex } from '@/lib/shop-index-server';
 import {
   DEFAULT_SORT,
   SHOP_PAGE_SIZE,
@@ -17,6 +19,7 @@ import {
   toAmount,
 } from '@/lib/shop-url';
 import { displaySizeLabel } from '@/lib/size-label';
+import { ageSpan, spanProse } from '@/lib/size-range';
 import { FilterBar } from './filter-bar';
 import { ShopTabs } from './shop-tabs';
 
@@ -54,7 +57,7 @@ export async function ShopView({
 }) {
   const raw: ShopState = { ...readShopState(await searchParams), age: shelf.age, category: shelf.category };
   const age = shopAgeBySlug(raw.age);
-  const filters = await load(CatalogueFiltersQuery);
+  const [filters, index] = await Promise.all([load(CatalogueFiltersQuery), loadShopIndex()]);
   const categories = filters.ok ? filters.data.categories : [];
   const allSizes = filters.ok ? [...filters.data.sizes].sort((a, b) => a.sortOrder - b.sortOrder) : [];
   const sizes = allSizes.filter((size) => !age || age.sizeCodes.includes(size.code));
@@ -96,6 +99,16 @@ export async function ShopView({
     : category && age
       ? `${age.label} ${category.name.toLowerCase()}`
       : (category?.name ?? (age ? `${age.label} clothes` : 'All clothes'));
+  // Only shelves with clothes on them are offered (the one being viewed always is). They come back by themselves
+  // when stock arrives. If the stock summary cannot be read, every shelf is offered.
+  const hasStock = (shelf: { age?: string | undefined; category?: string | undefined }) =>
+    !index || shelfStock(index, shelf).count > 0;
+  const ageTabs = SHOP_AGES.filter((group) => group.slug === age?.slug || hasStock({ age: group.slug }));
+  const categoryTabs = categories.filter(
+    (item) => item.slug === state.category || hasStock({ age: state.age, category: item.slug }),
+  );
+  const stockedSpan = index ? ageSpan(shelfStock(index, {}).sizeCodes) : undefined;
+  const allAges = stockedSpan ? spanProse(stockedSpan).replace(/^0 to /, 'Newborn to ') : 'Every size';
   const narrowed = Boolean(state.q || state.size || state.min || state.max || state.stock);
   const total = products.ok ? products.data.products.totalCount : 0;
   const items = products.ok ? products.data.products.edges : [];
@@ -108,7 +121,7 @@ export async function ShopView({
         variant="underline"
         className="border-b border-border"
         activeKey={age?.slug ?? 'all'}
-        tabs={[{ slug: undefined, label: 'All ages', ages: 'Newborn to 17' }, ...SHOP_AGES].map((group) => ({
+        tabs={[{ slug: undefined, label: 'All ages', ages: allAges }, ...ageTabs].map((group) => ({
           key: group.slug ?? 'all',
           href: shopHref(state, { age: group.slug, size: undefined }),
           label: group.label,
@@ -122,7 +135,7 @@ export async function ShopView({
           variant="pill"
           className="pt-2.5"
           activeKey={state.category ?? 'all'}
-          tabs={[{ slug: undefined, name: 'All' }, ...categories].map((item) => ({
+          tabs={[{ slug: undefined, name: 'All' }, ...categoryTabs].map((item) => ({
             key: item.slug ?? 'all',
             href: shopHref(state, { category: item.slug }),
             label: item.name,

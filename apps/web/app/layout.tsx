@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
+import { loadShopIndex } from '@/lib/shop-index-server';
+import { siteDefaults } from '@/lib/shop-seo';
 import { SITE_URL } from '@/lib/site-url';
 import './globals.css';
 
@@ -15,14 +17,18 @@ const spaceGrotesk = localFont({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  // Relative canonical and social-card addresses resolve against the site's public address.
-  metadataBase: new URL(SITE_URL),
-  title: { default: 'Bambino | Clothes for babies, kids and teens in Kigali', template: '%s | Bambino' },
-  description: 'Shop clothes for babies, kids and teens, from newborn through age 17, at Bambino in Kigali.',
-  // Preview build: keep it out of search engines until launch.
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const defaults = siteDefaults(await loadShopIndex());
+  return {
+    // Relative canonical and social-card addresses resolve against the site's public address.
+    metadataBase: new URL(SITE_URL),
+    title: { default: defaults.title, template: '%s | Bambino' },
+    description: defaults.description,
+    // One switch with robots.txt: nothing is indexed until SITE_INDEXING=true (set it with the real domain).
+    robots:
+      process.env.SITE_INDEXING === 'true' ? { index: true, follow: true } : { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',

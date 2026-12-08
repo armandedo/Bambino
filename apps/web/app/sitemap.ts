@@ -1,28 +1,31 @@
-import { CatalogueFiltersQuery, ProductsQuery } from '@bambino/api-client';
+import { CatalogueFiltersQuery } from '@bambino/api-client';
 import type { MetadataRoute } from 'next';
 import { load } from '@/lib/api';
 import { SHOP_AGES } from '@/lib/shop-ages';
-import { shopPath } from '@/lib/shop-url';
+import { shelfIndexing } from '@/lib/shop-index';
+import { loadShopIndex } from '@/lib/shop-index-server';
+import { type ShopShelf, shopPath } from '@/lib/shop-url';
 import { absoluteUrl } from '@/lib/site-url';
 
 export const revalidate = 3600;
 
 /**
- * Public pages, the shop's age and category shelves and every active product, on the site's public address. If
- * the API is down, the static pages and the ages are still listed.
+ * The pages search engines should index, on the site's public address: the static pages, every shelf with stock
+ * (an age-and-category shelf only with enough products to stand on its own) and every product, sold out or not.
+ * Nothing is kept by hand. If the API is down, only the static pages are listed.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = ['/', '/fit', '/help', '/delivery-returns', '/privacy', '/terms'];
-  const ages = SHOP_AGES.map((age) => shopPath({ age: age.slug }));
-  const [filters, products] = await Promise.all([
-    load(CatalogueFiltersQuery),
-    load(ProductsQuery, { first: 100, filter: { oneTimeEligible: true } }),
-  ]);
-  const categories = filters.ok
-    ? filters.data.categories.map((item) => shopPath({ category: item.slug }))
+  const [index, filters] = await Promise.all([loadShopIndex(), load(CatalogueFiltersQuery)]);
+  const categories = filters.ok ? filters.data.categories.map((item) => item.slug) : [];
+  const shelves: ShopShelf[] = [
+    ...SHOP_AGES.map((age) => ({ age: age.slug })),
+    ...categories.map((category) => ({ category })),
+    ...SHOP_AGES.flatMap((age) => categories.map((category) => ({ age: age.slug, category }))),
+  ];
+  const shelfPages = index
+    ? shelves.filter((shelf) => shelfIndexing(index, shelf) === 'index').map(shopPath)
     : [];
-  const productPages = products.ok
-    ? products.data.products.edges.map(({ node }) => `/products/${node.slug}`)
-    : [];
-  return [...pages, ...ages, ...categories, ...productPages].map((path) => ({ url: absoluteUrl(path) }));
+  const productPages = index ? index.productSlugs.map((slug) => `/products/${slug}`) : [];
+  return [...pages, ...shelfPages, ...productPages].map((path) => ({ url: absoluteUrl(path) }));
 }

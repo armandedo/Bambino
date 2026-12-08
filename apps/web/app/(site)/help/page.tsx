@@ -3,7 +3,12 @@ import NextLink from 'next/link';
 import { INFO_LINK, InfoPage } from '@/components/info-page';
 import { SupportContact } from '@/components/support-contact';
 
-export const metadata: Metadata = { title: 'Help', alternates: { canonical: '/help' } };
+export const metadata: Metadata = {
+  title: 'Help',
+  description:
+    'Answers about choosing a size, ordering, delivery in Kigali, paying by mobile money and your orders.',
+  alternates: { canonical: '/help' },
+};
 
 const MOCK_PAYMENTS = process.env.NEXT_PUBLIC_MOCK_PAYMENTS === 'true';
 

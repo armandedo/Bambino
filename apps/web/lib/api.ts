@@ -30,10 +30,27 @@ export async function load<TData, TVariables>(
   op: TypedOperation<TData, TVariables>,
   ...variables: keyof TVariables extends never ? [] : [TVariables]
 ): Promise<Loaded<TData>> {
+  return request(op.name === 'Products' || op.name === 'Product', op, ...variables);
+}
+
+/**
+ * Like load, but stock-bearing reads go through the short cache too. Only for summaries where a minute's delay
+ * is fine, such as which shelves have products (lib/shop-index-server.ts); never for a page's own stock or prices.
+ */
+export async function loadSummary<TData, TVariables>(
+  op: TypedOperation<TData, TVariables>,
+  ...variables: keyof TVariables extends never ? [] : [TVariables]
+): Promise<Loaded<TData>> {
+  return request(false, op, ...variables);
+}
+
+async function request<TData, TVariables>(
+  live: boolean,
+  op: TypedOperation<TData, TVariables>,
+  ...variables: keyof TVariables extends never ? [] : [TVariables]
+): Promise<Loaded<TData>> {
   try {
-    if (op.name === 'Products' || op.name === 'Product') {
-      return { ok: true, data: await liveClient.request(op, ...variables) };
-    }
+    if (live) return { ok: true, data: await liveClient.request(op, ...variables) };
     const key = `${op.name}:${JSON.stringify(variables[0] ?? null)}`;
     return { ok: true, data: await memo.run(key, () => publicClient.request(op, ...variables)) };
   } catch (error) {

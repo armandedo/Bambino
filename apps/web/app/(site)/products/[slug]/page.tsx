@@ -11,6 +11,7 @@ import { ProductGallery } from '@/components/storefront/product-gallery';
 import { PRODUCT_GRID } from '@/components/storefront/shop-view';
 import { load } from '@/lib/api';
 import { productShopAge } from '@/lib/shop-ages';
+import { productMetadata } from '@/lib/shop-seo';
 import { shopPath } from '@/lib/shop-url';
 
 type Params = Promise<{ slug: string }>;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const product = result.ok ? result.data.product : null;
   if (!product) return { title: 'Product' };
   // One address per product, whatever shelf it was reached from.
-  return { title: product.name, alternates: { canonical: `/products/${product.slug}` } };
+  return productMetadata(product);
 }
 
 export default async function ProductPage({ params }: { params: Params }) {

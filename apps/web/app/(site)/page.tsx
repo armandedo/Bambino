@@ -1,8 +1,14 @@
+import { CatalogueFiltersQuery } from '@bambino/api-client';
 import type { Metadata } from 'next';
 import { type ShopSearchParams, ShopView } from '@/components/storefront/shop-view';
+import { load } from '@/lib/api';
+import { loadShopIndex } from '@/lib/shop-index-server';
 import { shelfMetadata } from '@/lib/shop-seo';
 
-export const metadata: Metadata = shelfMetadata(undefined, undefined);
+export async function generateMetadata(): Promise<Metadata> {
+  const [index, filters] = await Promise.all([loadShopIndex(), load(CatalogueFiltersQuery)]);
+  return shelfMetadata(index, filters.ok ? filters.data.categories : []);
+}
 
 /** The home page is the shop: the first thing a visitor sees is clothes to browse. */
 export default function HomePage({ searchParams }: { searchParams: ShopSearchParams }) {

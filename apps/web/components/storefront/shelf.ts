@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { load } from '@/lib/api';
 import { shopAgeBySlug } from '@/lib/shop-ages';
+import { loadShopIndex } from '@/lib/shop-index-server';
 import { shelfMetadata } from '@/lib/shop-seo';
 import { type ShopShelf, readShopPath } from '@/lib/shop-url';
 
@@ -18,5 +19,6 @@ export async function resolveShelf(path: string): Promise<{ shelf: ShopShelf; me
   const shelf = readShopPath(path, allowed);
   if (!shelf) notFound();
   const category = categories.find((item) => item.slug === shelf.category);
-  return { shelf, metadata: shelfMetadata(shopAgeBySlug(shelf.age), category) };
+  const index = await loadShopIndex();
+  return { shelf, metadata: shelfMetadata(index, categories, shopAgeBySlug(shelf.age), category) };
 }

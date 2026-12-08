@@ -4,6 +4,7 @@ import { INFO_LINK, InfoPage } from '@/components/info-page';
 
 export const metadata: Metadata = {
   title: 'Delivery and returns',
+  description: 'How delivery in Kigali works and how returns work at Bambino.',
   alternates: { canonical: '/delivery-returns' },
 };
 
