@@ -64,7 +64,7 @@ describe('payment highlight', () => {
     expect(h?.body).not.toMatch(/cash/i);
     expect(h?.body).not.toMatch(/up to|RF/);
     expect(h?.note).toBe(
-      'Pay when your order arrives: approve the request on your phone at the door. No cash.',
+      'Pay when your order arrives: approve the request on your phone at the door.',
     );
   });
 

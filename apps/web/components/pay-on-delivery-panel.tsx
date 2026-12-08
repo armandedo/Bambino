@@ -82,8 +82,7 @@ export function PayOnDeliveryPanel({
         <p className="text-sm text-foreground-muted">
           Pay <MoneyText value={total} className="font-semibold" /> from your mobile money wallet when your
           order reaches you. When the courier is at your door we send a payment request to the wallet you
-          choose here, and you approve it on your phone with your PIN. No cash is taken. We prepare your order
-          straight away.
+          choose here, and you approve it on your phone with your PIN. We prepare your order straight away.
         </p>
       </div>
       <RadioGroup
@@ -182,7 +181,7 @@ export function DoorPaymentNotice({ order }: { order: OrderDetail & { doorPaymen
     <Alert tone="info" title="Pay when it arrives">
       You will pay <MoneyText value={order.totals.total} className="font-semibold" /> from {wallet} when your
       order arrives. When the courier is at your door you will get a payment request on that number: approve
-      it with your PIN to receive your order. No cash is taken.
+      it with your PIN to receive your order.
     </Alert>
   );
 }
