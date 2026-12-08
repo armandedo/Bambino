@@ -82,6 +82,9 @@ export function ProductPhoto({
         alt={alt}
         fill
         sizes={sizes}
+        // A priority photo is also preloaded from the page head, so its download starts with the HTML instead of
+        // waiting for the page's scripts (Lighthouse measured a 3.7 s load delay on the product photo without it).
+        preload={priority && attempt === 'resized'}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         onError={failed}
