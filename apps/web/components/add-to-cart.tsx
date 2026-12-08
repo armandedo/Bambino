@@ -5,10 +5,12 @@ import { Alert, Button, MoneyText, cn, useToast } from '@bambino/ui';
 import { useMutation } from '@tanstack/react-query';
 import { Check } from 'lucide-react';
 import NextLink from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { errorMessage } from '@/lib/messages';
+import { hasOptionPhotos } from '@/lib/option-photos';
 import { displaySizeLabel } from '@/lib/size-label';
 import { useBag } from './bag';
+import { useProductChoice } from './storefront/product-choice';
 import { useStorefront } from './storefront/storefront-context';
 
 type Variant = Pick<ProductDetail['variants'][number], 'id' | 'color' | 'inStock' | 'price' | 'size'>;
@@ -46,13 +48,19 @@ export function AddToCart({
   variants,
   oneTimeEligible,
   layout = 'page',
+  images = [],
 }: {
   variants: Variant[];
+  /** The product's photos. When some show one option each, the options are styles and picking one shows it. */
+  images?: readonly { altText: string }[];
   oneTimeEligible: boolean;
   layout?: 'page' | 'panel';
 }) {
   const colors = [...new Set(variants.map((v) => v.color))];
   const [color, setColor] = useState(colors[0] ?? '');
+  const styled = hasOptionPhotos(images, colors);
+  const showOption = useProductChoice()?.setOption;
+  useEffect(() => showOption?.(color), [showOption, color]);
   const forColor = variants
     .filter((v) => v.color === color)
     .sort((a, b) => a.size.sortOrder - b.size.sortOrder);
@@ -66,7 +74,7 @@ export function AddToCart({
     <div className="flex flex-col gap-5">
       {colors.length > 1 ? (
         <fieldset>
-          <legend className={LEGEND}>Colour</legend>
+          <legend className={LEGEND}>{styled ? 'Style' : 'Colour'}</legend>
           <div className="flex flex-wrap gap-2">
             {colors.map((c) => (
               <label key={c} className={cn(CHOICE, c === color ? CHOICE_ON : CHOICE_OFF)}>

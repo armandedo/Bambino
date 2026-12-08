@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { AddToCart } from '@/components/add-to-cart';
 import { ApiErrorState } from '@/components/api-error';
 import { ProductCard } from '@/components/product-card';
+import { ProductChoiceProvider } from '@/components/storefront/product-choice';
 import { ProductGallery } from '@/components/storefront/product-gallery';
 import { PRODUCT_GRID } from '@/components/storefront/shop-view';
 import { load } from '@/lib/api';
@@ -76,62 +77,68 @@ export default async function ProductPage({ params }: { params: Params }) {
         </ol>
       </nav>
 
-      <div className="grid gap-5 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
-        <ProductGallery
-          product={{
-            id: product.id,
-            slug: product.slug,
-            name: product.name,
-            images: product.images,
-            priceFrom: product.priceFrom,
-          }}
-        />
+      <ProductChoiceProvider>
+        <div className="grid gap-5 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+          <ProductGallery
+            product={{
+              id: product.id,
+              slug: product.slug,
+              name: product.name,
+              images: product.images,
+              priceFrom: product.priceFrom,
+            }}
+          />
 
-        <div className="flex flex-col gap-5 lg:max-w-[32rem]">
-          <div className="flex flex-col gap-1">
-            {product.brand ? <p className="text-sm text-foreground-muted">{product.brand}</p> : null}
-            <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em]">{product.name}</h1>
-            {product.priceFrom ? (
-              <p className="mt-1 text-xl font-semibold">
-                {prices.size > 1 ? (
-                  <span className="text-[15px] font-normal text-foreground-muted">From </span>
-                ) : null}
-                <MoneyText value={product.priceFrom} />
-              </p>
+          <div className="flex flex-col gap-5 lg:max-w-[32rem]">
+            <div className="flex flex-col gap-1">
+              {product.brand ? <p className="text-sm text-foreground-muted">{product.brand}</p> : null}
+              <h1 className="text-2xl leading-tight font-semibold tracking-[-0.015em]">{product.name}</h1>
+              {product.priceFrom ? (
+                <p className="mt-1 text-xl font-semibold">
+                  {prices.size > 1 ? (
+                    <span className="text-[15px] font-normal text-foreground-muted">From </span>
+                  ) : null}
+                  <MoneyText value={product.priceFrom} />
+                </p>
+              ) : null}
+            </div>
+
+            <AddToCart
+              variants={product.variants}
+              oneTimeEligible={product.oneTimeEligible}
+              images={product.images}
+            />
+
+            <p className="border-t border-border pt-4 text-[15px] text-foreground-muted">
+              Delivery options and your total are shown before you pay.{' '}
+              <NextLink
+                href="/delivery-returns"
+                className="rounded-sm font-medium text-foreground underline underline-offset-4"
+              >
+                Delivery and returns
+              </NextLink>
+            </p>
+
+            {product.description ? (
+              <div className="border-t border-border pt-4">
+                <h2 className="mb-1.5 text-[15px] font-semibold">About this piece</h2>
+                <p className="text-[15px] leading-relaxed text-foreground-muted">{product.description}</p>
+              </div>
+            ) : null}
+
+            {details.length > 0 ? (
+              <dl className="flex flex-col gap-2.5 border-t border-border pt-4 text-[15px]">
+                {details.map((row) => (
+                  <div key={row.label} className="grid grid-cols-[7.5rem_1fr] gap-2">
+                    <dt className="font-semibold">{row.label}</dt>
+                    <dd className="text-foreground-muted">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
             ) : null}
           </div>
-
-          <AddToCart variants={product.variants} oneTimeEligible={product.oneTimeEligible} />
-
-          <p className="border-t border-border pt-4 text-[15px] text-foreground-muted">
-            Delivery options and your total are shown before you pay.{' '}
-            <NextLink
-              href="/delivery-returns"
-              className="rounded-sm font-medium text-foreground underline underline-offset-4"
-            >
-              Delivery and returns
-            </NextLink>
-          </p>
-
-          {product.description ? (
-            <div className="border-t border-border pt-4">
-              <h2 className="mb-1.5 text-[15px] font-semibold">About this piece</h2>
-              <p className="text-[15px] leading-relaxed text-foreground-muted">{product.description}</p>
-            </div>
-          ) : null}
-
-          {details.length > 0 ? (
-            <dl className="flex flex-col gap-2.5 border-t border-border pt-4 text-[15px]">
-              {details.map((row) => (
-                <div key={row.label} className="grid grid-cols-[7.5rem_1fr] gap-2">
-                  <dt className="font-semibold">{row.label}</dt>
-                  <dd className="text-foreground-muted">{row.value}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
         </div>
-      </div>
+      </ProductChoiceProvider>
 
       {more.length > 0 ? (
         <section aria-labelledby="more" className="mt-6 border-t border-border pt-5">

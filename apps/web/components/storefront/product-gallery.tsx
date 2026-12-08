@@ -4,6 +4,8 @@ import type { ProductCard } from '@bambino/api-client';
 import { cn } from '@bambino/ui';
 import { Heart } from 'lucide-react';
 import { useState } from 'react';
+import { optionPhotoIndex } from '@/lib/option-photos';
+import { useProductChoice } from './product-choice';
 import { ProductPhoto } from './product-photo';
 import { useStorefront } from './storefront-context';
 
@@ -13,6 +15,15 @@ type GalleryProduct = Pick<ProductCard, 'id' | 'slug' | 'name' | 'images' | 'pri
 export function ProductGallery({ product }: { product: GalleryProduct }) {
   const [selected, setSelected] = useState(0);
   const { ready, saved, toggleSaved } = useStorefront();
+  // Picking a colour or style shows its photo. One with no photo of its own goes back to the main photo, so the
+  // photo of a different option is never left on screen.
+  const option = useProductChoice()?.option ?? '';
+  const optionPhoto = optionPhotoIndex(product.images, option);
+  const [shownFor, setShownFor] = useState(option);
+  if (shownFor !== option) {
+    setShownFor(option);
+    setSelected(Math.max(optionPhoto, 0));
+  }
   const image = product.images[selected] ?? product.images[0];
   const isSaved = saved.some((item) => item.id === product.id);
   return (
@@ -47,7 +58,9 @@ export function ProductGallery({ product }: { product: GalleryProduct }) {
             <button
               key={photo.id}
               type="button"
-              aria-label={`View photo ${index + 1} of ${product.name}`}
+              aria-label={
+                photo.altText ? `View photo: ${photo.altText}` : `View photo ${index + 1} of ${product.name}`
+              }
               aria-pressed={selected === index}
               onClick={() => setSelected(index)}
               className={cn(

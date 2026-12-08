@@ -11,6 +11,7 @@
     "launch:check": "tsx src/scripts/launch-check.ts",
     "storage:init": "tsx src/scripts/storage-init.ts",
     "catalogue:images": "tsx src/scripts/catalogue-images.ts",
+    "catalogue:corrections": "tsx src/scripts/catalogue-corrections.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
