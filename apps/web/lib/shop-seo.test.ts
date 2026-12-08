@@ -32,10 +32,24 @@ const babyOnly = buildShopIndex([
   ...['a', 'b', 'c', 'd'].map((slug) => product(slug, 'bodysuits', ['0-3M'])),
 ]);
 
-/** The same, plus one pair of trousers for 2 to 4 years. */
+/** The baby catalogue plus three products for 2 to 4 years: too few to name little kids anywhere. */
+const withFewOlder = buildShopIndex([
+  product('sleeper', 'sleepwear', ['0-3M', '3-6M']),
+  product('pyjama', 'sleepwear', ['18-24M']),
+  product('dress', 'dresses', ['12-18M', '18-24M']),
+  product('trousers', 'trousers', ['6-9M', '9-12M']),
+  ...['a', 'b', 'c', 'd'].map((slug) => product(slug, 'bodysuits', ['0-3M'])),
+  ...['e', 'f', 'g'].map((slug) => product(slug, 'trousers', ['2-3Y', '3-4Y'])),
+]);
+
+/** The same with a fourth: now little kids are stocked well enough to be named. */
 const withToddler = buildShopIndex([
   product('sleeper', 'sleepwear', ['0-3M', '3-6M']),
-  product('big-trousers', 'trousers', ['2-3Y', '3-4Y']),
+  product('pyjama', 'sleepwear', ['18-24M']),
+  product('dress', 'dresses', ['12-18M', '18-24M']),
+  product('trousers', 'trousers', ['6-9M', '9-12M']),
+  ...['a', 'b', 'c', 'd'].map((slug) => product(slug, 'bodysuits', ['0-3M'])),
+  ...['e', 'f', 'g', 'h'].map((slug) => product(slug, 'trousers', ['2-3Y', '3-4Y'])),
 ]);
 
 function title(meta: Metadata): string {
@@ -55,6 +69,19 @@ describe('shop titles and descriptions', () => {
     );
     expect(title(fitMetadata(babyOnly))).toBe('Baby Size Guide, 0–24 Months');
     expect(siteDefaults(babyOnly).description).not.toMatch(/kid|teen|17/i);
+  });
+
+  it('does not name an age group with fewer than 4 products, and holds its age page', () => {
+    expect(title(shelfMetadata(withFewOlder, CATEGORIES))).toBe('Baby Clothes in Kigali, 0–24 Months');
+    expect(title(fitMetadata(withFewOlder))).toBe('Baby Size Guide, 0–24 Months');
+    expect(siteDefaults(withFewOlder).title).toBe('Bambino | Baby Clothes in Kigali');
+    const trousers = CATEGORIES.find((item) => item.slug === 'trousers');
+    expect(title(shelfMetadata(withFewOlder, CATEGORIES, undefined, trousers))).toBe(
+      'Baby Trousers & Shorts in Kigali, 6–12 Months',
+    );
+    const littleKids = shelfMetadata(withFewOlder, CATEGORIES, shopAgeBySlug('little-kids'));
+    expect(littleKids.robots).toEqual({ index: false, follow: true });
+    expect(littleKids.alternates?.canonical).toBe('/little-kids');
   });
 
   it('widens by itself when older sizes are stocked', () => {
@@ -78,7 +105,7 @@ describe('shop titles and descriptions', () => {
   });
 
   it('keeps every shelf title and description within search-result lengths', () => {
-    for (const index of [babyOnly, withToddler]) {
+    for (const index of [babyOnly, withFewOlder, withToddler]) {
       const shelves = [
         shelfMetadata(index, CATEGORIES),
         ...SHOP_AGES.map((age) => shelfMetadata(index, CATEGORIES, age)),

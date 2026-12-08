@@ -30,6 +30,15 @@ export interface ShopIndex {
 /** An age-and-category page needs this many products to be indexed; below it, its canonical is the category. */
 export const MIN_AGE_CATEGORY_PRODUCTS = 4;
 
+/**
+ * An age group needs this many in-stock products before it is named in titles and its age page is indexed. Below
+ * it the age page stays in the shop's tabs for shoppers, but is noindexed and left out of the sitemap.
+ */
+export const MIN_AGE_PRODUCTS = 4;
+
+/** index; empty (nothing in stock); thin (age and category, too few: canonical is the category); held (age, too few). */
+export type ShelfIndexing = 'index' | 'empty' | 'thin' | 'held';
+
 export function buildShopIndex(products: readonly IndexedProduct[]): ShopIndex {
   const shelves = new Map<string, { count: number; sizes: Set<string> }>();
   const add = (path: string, sizes: readonly string[]) => {
@@ -64,14 +73,25 @@ export function shelfStock(index: ShopIndex, shelf: ShopShelf): ShelfStock {
 }
 
 /**
- * How search engines should treat a shelf: `index`, `empty` (noindex, out of the sitemap and the tabs) or `thin`
- * (an age-and-category page with too few products: its canonical is the category page). The home page is always
- * indexed.
+ * How search engines should treat a shelf: `index`, `empty` (noindex, out of the sitemap and the tabs), `thin`
+ * (an age-and-category page with too few products: its canonical is the category page) or `held` (an age page
+ * with too few products: noindex and out of the sitemap, but still in the tabs). The home page is always indexed.
  */
-export function shelfIndexing(index: ShopIndex, shelf: ShopShelf): 'index' | 'empty' | 'thin' {
+export function shelfIndexing(index: ShopIndex, shelf: ShopShelf): ShelfIndexing {
   if (!shelf.age && !shelf.category) return 'index';
   const { count } = shelfStock(index, shelf);
   if (count === 0) return 'empty';
   if (shelf.age && shelf.category && count < MIN_AGE_CATEGORY_PRODUCTS) return 'thin';
+  if (shelf.age && !shelf.category && count < MIN_AGE_PRODUCTS) return 'held';
   return 'index';
+}
+
+/**
+ * The sizes a title may speak of: those of age groups with at least MIN_AGE_PRODUCTS in-stock products. Three
+ * pairs of 2 to 4 year trousers do not make the shop "Baby & Little Kids". When no age group qualifies, all sizes.
+ */
+export function titleSizeCodes(index: ShopIndex, sizeCodes: readonly string[]): string[] {
+  const named = SHOP_AGES.filter((age) => shelfStock(index, { age: age.slug }).count >= MIN_AGE_PRODUCTS);
+  const kept = sizeCodes.filter((code) => named.some((age) => age.sizeCodes.includes(code)));
+  return kept.length > 0 ? kept : [...sizeCodes];
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { ShopAge } from './shop-ages';
-import { type ShopIndex, shelfIndexing, shelfStock } from './shop-index';
+import { type ShopIndex, shelfIndexing, shelfStock, titleSizeCodes } from './shop-index';
 import { shopPath } from './shop-url';
 import { type AgeSpan, ageSpan, spanAudience, spanProse, spanTitle } from './size-range';
 
@@ -69,8 +69,13 @@ function topCategories(index: ShopIndex, categories: readonly Category[], age: s
     .join(', ');
 }
 
+/**
+ * The ages a shelf's title and description speak of. An age page speaks of its own sizes; every other shelf only
+ * of age groups with enough products to be named (see titleSizeCodes).
+ */
 function shelfSpan(index: ShopIndex, age?: string, category?: string): AgeSpan | undefined {
-  return ageSpan(shelfStock(index, { age, category }).sizeCodes);
+  const { sizeCodes } = shelfStock(index, { age, category });
+  return ageSpan(age ? sizeCodes : titleSizeCodes(index, sizeCodes));
 }
 
 /** The stocked span of the whole shop, for the home page, the size guide and the site-wide defaults. */
@@ -107,7 +112,7 @@ export function shelfMetadata(
   const indexing = shelfIndexing(index, shelf);
   const meta: Metadata = {
     alternates: { canonical: indexing === 'thin' ? shopPath({ category: shelf.category }) : canonical },
-    ...(indexing === 'empty' ? { robots: { index: false, follow: true } } : {}),
+    ...(indexing === 'empty' || indexing === 'held' ? { robots: { index: false, follow: true } } : {}),
   };
   const span = shelfSpan(index, shelf.age, shelf.category) ?? ageSpan(age?.sizeCodes ?? []);
 

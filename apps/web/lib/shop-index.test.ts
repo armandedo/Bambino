@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type IndexedProduct, buildShopIndex, shelfIndexing, shelfStock } from './shop-index';
+import { type IndexedProduct, buildShopIndex, shelfIndexing, shelfStock, titleSizeCodes } from './shop-index';
 
 function product(slug: string, category: string, sizes: [string, boolean][]): IndexedProduct {
   return {
@@ -45,7 +45,20 @@ describe('shop index', () => {
     expect(shelfIndexing(index, { age: 'teens' })).toBe('empty');
     expect(shelfIndexing(index, { age: 'baby', category: 'sleepwear' })).toBe('thin');
     expect(shelfIndexing(index, { age: 'newborn', category: 'bodysuits' })).toBe('index');
-    // A category or an age on its own is indexed with a single product.
+    // A category on its own is indexed with a single product.
     expect(shelfIndexing(index, { category: 'sleepwear' })).toBe('index');
+  });
+
+  it('holds an age page with fewer than 4 products: noindexed, but not empty, so its tab stays', () => {
+    expect(shelfStock(index, { age: 'baby' }).count).toBe(2);
+    expect(shelfIndexing(index, { age: 'baby' })).toBe('held');
+    expect(shelfIndexing(index, { age: 'newborn' })).toBe('index');
+  });
+
+  it('lets titles speak only of age groups with at least 4 products', () => {
+    // Newborn has 5 products, baby 2: a title for this shop speaks of newborn sizes only.
+    expect(titleSizeCodes(index, ['0-3M', '3-6M', '18-24M'])).toEqual(['0-3M']);
+    // When no age group qualifies, every size is kept.
+    expect(titleSizeCodes(index, ['3-6M', '18-24M'])).toEqual(['3-6M', '18-24M']);
   });
 });
