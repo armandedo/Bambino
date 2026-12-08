@@ -120,6 +120,10 @@ export const mediaAssets = pgTable(
     objectKey: text('object_key').notNull(),
     contentType: text('content_type').notNull(),
     byteSize: integer('byte_size').notNull(),
+    /** A smaller copy for the shop to show (the original is kept). Set when its upload is reserved. */
+    displayObjectKey: text('display_object_key'),
+    /** The copy's checked size. Null until the copy has arrived and been checked; until then the original is shown. */
+    displayByteSize: integer('display_byte_size'),
     purpose: mediaPurpose('purpose').notNull(),
     uploadedBy: uuid('uploaded_by').references(() => users.id, { onDelete: 'set null' }),
     createdAt: createdAt(),

@@ -92,6 +92,13 @@
       "when": 1794787200000,
       "tag": "0012_guest_bag_merges",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796947200000,
+      "tag": "0013_photo_copies",
+      "breakpoints": true
     }
   ]
 }

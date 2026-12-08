@@ -4,6 +4,7 @@ import {
   type AdminProduct,
   AdminAddProductImageMutation,
   AdminAdjustInventoryMutation,
+  AdminCreateProductImageCopyUploadMutation,
   AdminCreateProductImageUploadMutation,
   AdminCreateProductMutation,
   AdminProductQuery,
@@ -32,6 +33,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
 import { QueryState, RequirePermission, useAction } from '@/components/kit';
 import { errorMessage } from '@/lib/format';
+import { makeShopCopy } from '@/lib/photo-copy';
 import { api, useStaff } from '@/lib/session';
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
@@ -387,7 +389,32 @@ function Variants({ product }: { product: AdminProduct }) {
   );
 }
 
-/** Uploads straight to object storage with a signed URL; the API checks the stored file before attaching it. */
+/**
+ * Uploads a smaller copy of the photo for the shop to show, next to the original. Best effort: if the copy cannot
+ * be made or uploaded, the photo is still added and the shop shows the original.
+ */
+async function uploadShopCopy(file: File, mediaAssetId: string): Promise<void> {
+  try {
+    const copy = await makeShopCopy(file);
+    if (!copy) return;
+    const { adminCreateProductImageCopyUpload: target } = await api.request(
+      AdminCreateProductImageCopyUploadMutation,
+      { mediaAssetId, contentType: copy.type, byteSize: copy.size },
+    );
+    await fetch(target.uploadUrl, {
+      method: target.method,
+      headers: Object.fromEntries(target.headers.map((h) => [h.name, h.value])),
+      body: copy,
+    });
+  } catch {
+    // The API checks the copy before using it; without one the original is shown.
+  }
+}
+
+/**
+ * Uploads straight to object storage with a signed URL, the original and a smaller copy for the shop; the API
+ * checks the stored files before attaching them.
+ */
 function Images({ product }: { product: AdminProduct }) {
   const { can } = useStaff();
   const [file, setFile] = useState<File | null>(null);
@@ -410,6 +437,7 @@ function Images({ product }: { product: AdminProduct }) {
         body: file,
       });
       if (!response.ok) throw new Error(`The storage service refused the upload (${response.status}).`);
+      await uploadShopCopy(file, target.mediaAssetId);
       return api.request(AdminAddProductImageMutation, {
         productId: product.id,
         mediaAssetId: target.mediaAssetId,

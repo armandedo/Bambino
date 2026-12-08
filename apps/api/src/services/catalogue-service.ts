@@ -232,7 +232,12 @@ export class CatalogueService {
   async imagesForProducts(productIds: readonly string[]) {
     if (productIds.length === 0) return [];
     return this.db
-      .select({ image: schema.productImages, objectKey: schema.mediaAssets.objectKey })
+      .select({
+        image: schema.productImages,
+        objectKey: schema.mediaAssets.objectKey,
+        displayObjectKey: schema.mediaAssets.displayObjectKey,
+        displayByteSize: schema.mediaAssets.displayByteSize,
+      })
       .from(schema.productImages)
       .innerJoin(schema.mediaAssets, eq(schema.mediaAssets.id, schema.productImages.mediaAssetId))
       .where(inArray(schema.productImages.productId, [...productIds]))

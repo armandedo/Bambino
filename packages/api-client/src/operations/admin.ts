@@ -286,6 +286,24 @@ export const AdminCreateProductImageUploadMutation = operation<
   }`,
 );
 
+export const AdminCreateProductImageCopyUploadMutation = operation<
+  {
+    adminCreateProductImageCopyUpload: {
+      uploadUrl: string;
+      method: string;
+      headers: { name: string; value: string }[];
+    };
+  },
+  { mediaAssetId: string; contentType: string; byteSize: number }
+>(
+  'AdminCreateProductImageCopyUpload',
+  `mutation AdminCreateProductImageCopyUpload($mediaAssetId: ID!, $contentType: String!, $byteSize: Int!) {
+    adminCreateProductImageCopyUpload(mediaAssetId: $mediaAssetId, contentType: $contentType, byteSize: $byteSize) {
+      uploadUrl method headers { name value }
+    }
+  }`,
+);
+
 export const AdminAddProductImageMutation = operation<
   { adminAddProductImage: AdminProduct },
   { productId: string; mediaAssetId: string; altText: string }

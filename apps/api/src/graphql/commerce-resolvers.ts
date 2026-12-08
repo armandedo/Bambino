@@ -278,6 +278,20 @@ export const commerceResolvers = {
         expiresAt: upload.expiresAt,
       };
     },
+    adminCreateProductImageCopyUpload: async (
+      _: unknown,
+      args: { mediaAssetId: string; contentType: string; byteSize: number },
+      context: Ctx,
+    ) => {
+      const upload = await context.services.media.createProductImageCopyUpload(context, args);
+      return {
+        mediaAssetId: args.mediaAssetId,
+        uploadUrl: upload.url,
+        method: upload.method,
+        headers: Object.entries(upload.headers).map(([name, value]) => ({ name, value })),
+        expiresAt: upload.expiresAt,
+      };
+    },
     adminAddProductImage: async (_: unknown, args: Record<string, unknown>, context: Ctx) =>
       productForStaff(context, await context.services.media.addProductImage(context, args)),
     adminRemoveProductImage: async (_: unknown, args: { imageId: string }, context: Ctx) =>
@@ -318,7 +332,11 @@ export const commerceResolvers = {
     images: async (parent: ProductRow, _: unknown, context: Ctx) =>
       ((await context.loaders.productImages.load(parent.id)) ?? []).map((row) => ({
         id: row.image.id,
-        url: context.services.storage.publicUrl(row.objectKey),
+        // The checked smaller copy when there is one; the original otherwise.
+        url: context.services.storage.publicUrl(
+          row.displayObjectKey && row.displayByteSize !== null ? row.displayObjectKey : row.objectKey,
+        ),
+        originalUrl: context.services.storage.publicUrl(row.objectKey),
         altText: row.image.altText,
       })),
     variants: async (parent: ProductRow, _: unknown, context: Ctx) =>

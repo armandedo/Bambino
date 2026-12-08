@@ -36,7 +36,10 @@ type Product {
 
 type ProductImage {
   id: ID!
+  "The photo to show: a smaller copy when one exists, otherwise the original."
   url: String!
+  "The photo exactly as it was uploaded."
+  originalUrl: String!
   altText: String!
 }
 

@@ -504,7 +504,10 @@ extend type Mutation {
   "Step 1 of adding a product image: reserves a storage key and returns a signed upload URL. JPEG, PNG or WebP, at most 5 MB."
   adminCreateProductImageUpload(productId: ID!, contentType: String!, byteSize: Int!): MediaUpload!
     @requires(permission: "product:write")
-  "Step 2: after the upload succeeds, checks the stored file and attaches it to the product."
+  "Optional, before step 2: a signed upload URL for a smaller copy for the shop to show (WebP or JPEG, at most 1 MB), stored next to the original. The original is kept."
+  adminCreateProductImageCopyUpload(mediaAssetId: ID!, contentType: String!, byteSize: Int!): MediaUpload!
+    @requires(permission: "product:write")
+  "Step 2: after the upload succeeds, checks the stored file (and the copy, if any) and attaches it to the product."
   adminAddProductImage(productId: ID!, mediaAssetId: ID!, altText: String!, sortOrder: Int): Product!
     @requires(permission: "product:write")
   "Detaches an image from its product. The stored file is kept."
